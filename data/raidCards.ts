@@ -12,11 +12,11 @@ export type RaidCard = {
 
 export const raidCards: RaidCard[] = [
   {
-    key: "PittingPredators",
-    title: "駆虎呑狼の計",
-    href: "/raid/PittingPredators",
+    key: "EvolutionBeyond",
+    title: "超越進化",
+    href: "/raid/EvolutionBeyond",
     status: "開催中",
-    img: "/raid/PittingPredators.PNG",
+    img: "/raid/EvolutionBeyond.PNG",
     borderColor: "border-emerald-400",
     badgeColor: "bg-emerald-100",
     badgeTextColor: "text-emerald-700",
