@@ -139,7 +139,7 @@ export default function JointOperationIndex() {
               <Link
                 href={jo.link}
                 key={jo.key}
-                className="group bg-white rounded-lg shadow hover:shadow-xl transition flex flex-col items-center border border-cyan-300 py-2 px-2 sm:py-3 sm:px-3"
+                className="group bg-surface text-content rounded-lg shadow hover:shadow-xl transition flex flex-col items-center border border-cyan-300 py-2 px-2 sm:py-3 sm:px-3"
                 style={{ minHeight: 120, minWidth: 0 }}
               >
                 <div className="w-[50px] h-[90px] sm:w-[90px] sm:h-[90px] flex items-center justify-center mb-1">
@@ -152,12 +152,12 @@ export default function JointOperationIndex() {
                     style={{ maxWidth: "200%", maxHeight: "200%" }}
                   />
                 </div>
-                <span className="text-xs sm:text-sm font-bold text-cyan-800 group-hover:text-cyan-600 text-center">{jo.title}</span>
+                <span className="text-xs sm:text-sm font-bold text-cyan-800 dark:text-cyan-300 group-hover:text-cyan-600 dark:group-hover:text-cyan-200 text-center">{jo.title}</span>
               </Link>
             ) : (
               <div
                 key={jo.key}
-                className="flex flex-col items-center justify-center bg-gray-50 border-2 border-dashed border-cyan-200 rounded-lg py-2 px-2 sm:py-3 sm:px-3 min-h-[120px]"
+                className="flex flex-col items-center justify-center bg-surface-muted border-2 border-dashed border-cyan-200 dark:border-cyan-800 rounded-lg py-2 px-2 sm:py-3 sm:px-3 min-h-[120px]"
                 style={{ minHeight: 120 }}
               >
                 <div className="w-[90px] h-[90px] sm:w-[90px] sm:h-[90px] flex items-center justify-center mb-1 opacity-40">
@@ -170,8 +170,8 @@ export default function JointOperationIndex() {
                     style={{ maxWidth: "200%", maxHeight: "200%" }}
                   />
                 </div>
-                <span className="text-xs sm:text-sm font-bold text-gray-400 text-center">{jo.title}</span>
-                <span className="text-[11px] text-cyan-600 font-semibold mt-2">随時追加</span>
+                <span className="text-xs sm:text-sm font-bold text-muted text-center">{jo.title}</span>
+                <span className="text-[11px] text-cyan-600 dark:text-cyan-300 font-semibold mt-2">随時追加</span>
               </div>
             )
           )}
@@ -193,7 +193,7 @@ export default function JointOperationIndex() {
             className={`transition-all duration-300 overflow-hidden ${open ? "max-h-[4000px] mt-4" : "max-h-0"} `}
           >
             <h2 className={h2Class} style={h2Style}>基本説明</h2>
-            <div className="space-y-2">
+            <div className="space-y-2 text-content">
               {/* ■連合作戦とは */}
               <h3 className={subH3Class} style={subH3Style}>連合作戦とは</h3>
               <p>
@@ -312,25 +312,25 @@ export default function JointOperationIndex() {
         <section>
           <h2 className={h2Class + " mt-8"} style={h2Style}>おススメ武器</h2>
           <div className="flex flex-col gap-4 mt-2">
-            <div className="text-xs sm:text-sm text-gray-800 font-semibold bg-emerald-50 border-l-4 border-emerald-400 px-3 py-2 rounded mb-1">
+            <div className="text-xs sm:text-sm text-content font-semibold bg-emerald-50 dark:bg-emerald-950 border-l-4 border-emerald-400 px-3 py-2 rounded mb-1">
               連合作戦ではプレイヤーのステータスは統一され、持っている武器は全て完凸扱いになる。<br />
               そのため、連合作戦で強い武器を無凸で持っていれば初心者でもダメージを出すことが可能となっている。あとはどれだけ早く正確に攻撃を当てるかのレースになるので、左上のダメージ結果が全然振るわないからといって落ち込む必要はないぞ！<br />
               武器選択さえ間違えなければソロでも攻略できるが、好きな武器で戦いたいからと連合では弱い武器を持って行くと苦労することになるので注意しよう。<br />基本的には最近の武器であればダメージを出せるようになっているが、特におススメの武器は以下の通り。
             </div>
             {/* メイン武器3つ */}
             {weapons.map((w) => (
-              <div key={w.slug} className="flex gap-3 items-center border border-gray-200 rounded-lg bg-white p-2 shadow-sm" style={{ minHeight: 72 }}>
+              <div key={w.slug} className="flex gap-3 items-center bg-surface text-content border border-outline rounded-lg p-2 shadow-sm" style={{ minHeight: 72 }}>
                 <div className="flex flex-col items-center">
                   <Link href={`/weapons/${w.slug}`}>
                     <Image src={w.img} alt={w.name} width={60} height={60} className="rounded mb-1 shadow" />
                   </Link>
                   <div className="text-[15px] font-bold text-center">{w.name}</div>
                 </div>
-                <div className="flex-1 text-xs sm:text-sm text-gray-800 font-semibold">{w.desc}</div>
+                <div className="flex-1 text-xs sm:text-sm text-content font-semibold">{w.desc}</div>
               </div>
             ))}
             {/* その他移動武器 */}
-            <div className="flex gap-3 items-center border border-gray-200 rounded-lg bg-white p-2 shadow-sm min-h-[56px]">
+            <div className="flex gap-3 items-center bg-surface text-content border border-outline rounded-lg p-2 shadow-sm min-h-[56px]">
               <div className="flex flex-col items-center">
                 <div className="flex gap-1">
                   {moveWeapons.map((w) => (
@@ -341,7 +341,7 @@ export default function JointOperationIndex() {
                 </div>
                 <div className="text-[15px] font-bold text-center mt-1">移動系武器</div>
               </div>
-              <div className="flex-1 text-xs sm:text-sm text-gray-800 font-semibold">
+              <div className="flex-1 text-xs sm:text-sm text-content font-semibold">
                 ノーラやグレイフォックス等の移動性能を持った武器は連合を快適に攻略するうえで重要。アントリアかアストールが無い場合はその他の移動性能を持った武器を活用しよう！
               </div>
             </div>

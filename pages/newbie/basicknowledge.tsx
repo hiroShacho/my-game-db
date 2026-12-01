@@ -8,10 +8,10 @@ function Modal({ open, onClose, src, alt }: { open: boolean; onClose: () => void
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80" onClick={onClose}>
-      <div className="relative bg-white rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]" onClick={e => e.stopPropagation()}>
-        <button className="absolute top-2 right-2 text-2xl text-gray-700 hover:text-red-600" onClick={onClose} aria-label="閉じる" type="button">×</button>
+      <div className="relative bg-white dark:bg-slate-800 rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]" onClick={e => e.stopPropagation()}>
+        <button className="absolute top-2 right-2 text-2xl text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400" onClick={onClose} aria-label="閉じる" type="button">×</button>
         <div className="relative w-[90vw] h-[70vh] sm:w-[70vw] sm:h-[70vh] min-h-[200px] max-h-[80vh]">
-          <Image src={src} alt={alt} fill className="object-contain" style={{ background: "#fff" }} sizes="100vw" priority={false}/>
+          <Image src={src} alt={alt} fill className="object-contain bg-white dark:bg-slate-900" sizes="100vw" priority={false}/>
         </div>
       </div>
     </div>
@@ -22,11 +22,11 @@ function Modal({ open, onClose, src, alt }: { open: boolean; onClose: () => void
 function CaptionedImage({ src, alt, caption, w = 480, h = 270, onClick }: { src: string; alt: string; caption: string; w?: number; h?: number; onClick?: () => void; }) {
   return (
     <div className="flex flex-col items-center my-4 w-full">
-      <div className="relative rounded-lg shadow border-2 border-blue-300 overflow-hidden bg-white cursor-pointer" style={{ width: w, maxWidth: "98vw", aspectRatio: `${w} / ${h}`, background: "#fff" }} onClick={onClick} title="クリックで拡大">
+      <div className="relative rounded-lg shadow border-2 border-blue-300 dark:border-blue-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer" style={{ width: w, maxWidth: "98vw", aspectRatio: `${w} / ${h}` }} onClick={onClick} title="クリックで拡大">
         <Image src={src} alt={alt} fill className="object-contain" sizes="100vw"/>
         <span className="absolute bottom-1 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded pointer-events-none">クリックで拡大</span>
       </div>
-      <div className="bg-blue-50 px-4 py-1 text-xs text-blue-800 border-t border-blue-200 w-full text-center max-w-xl">{caption}</div>
+      <div className="bg-blue-50 dark:bg-slate-800 px-4 py-1 text-xs text-blue-800 dark:text-blue-200 border-t border-blue-200 dark:border-slate-600 w-full text-center max-w-xl">{caption}</div>
     </div>
   );
 }
@@ -37,11 +37,11 @@ function RowImages({ images, w = 350, h = 200, onClick }: { images: { src: strin
     <div className="flex flex-col sm:flex-row gap-4 justify-center my-2">
       {images.map((img) => (
         <div key={img.src} className="flex flex-col items-center">
-          <div className="relative rounded-lg shadow border-2 border-blue-200 overflow-hidden bg-white cursor-pointer" style={{ width: w, maxWidth: "96vw", aspectRatio: `${w} / ${h}`, background: "#fff" }} onClick={() => onClick && onClick(img.src, img.alt)} title="クリックで拡大">
+          <div className="relative rounded-lg shadow border-2 border-blue-200 dark:border-blue-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer" style={{ width: w, maxWidth: "96vw", aspectRatio: `${w} / ${h}` }} onClick={() => onClick && onClick(img.src, img.alt)} title="クリックで拡大">
             <Image src={img.src} alt={img.alt} fill className="object-contain" sizes="100vw"/>
             <span className="absolute bottom-1 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded pointer-events-none">クリックで拡大</span>
           </div>
-          <div className="bg-blue-50 px-2 py-1 text-xs text-blue-800 border-t border-blue-200 w-full text-center max-w-xs">{img.caption}</div>
+          <div className="bg-blue-50 dark:bg-slate-800 px-2 py-1 text-xs text-blue-800 dark:text-blue-200 border-t border-blue-200 dark:border-slate-600 w-full text-center max-w-xs">{img.caption}</div>
         </div>
       ))}
     </div>
@@ -56,30 +56,27 @@ function BigCategoryArea({ id, color, label, children }: { id: string; color: st
       className="big-category-area"
       style={{
         background: color,
-        margin: "0 0 42px 0",
+        marginBottom: "42px",
         padding: "18px 0 36px 0",
         borderRadius: "0 0 40px 40px",
         boxShadow: "0 2px 24px rgba(0,0,0,0.08)",
-        width: "100%",
         maxWidth: "100vw",
         overflow: "hidden",
       }}
     >
-      <div
-        style={{
-          fontWeight: "bold",
-          fontSize: "2.1rem",
-          color: "#222",
-          padding: "18px 5vw 12px 5vw",
-        }}
-      >
-        {label}
+      <div className="mx-3 sm:mx-4 mb-5 flex items-center gap-3 rounded-xl border-b-4 border-blue-500 bg-white/70 px-4 py-3 shadow-sm dark:border-blue-400 dark:bg-slate-800/70">
+        <span aria-hidden="true" className="h-8 w-1.5 shrink-0 rounded-full bg-blue-500 dark:bg-blue-400" />
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-wide text-slate-800 dark:text-slate-100">
+          {label.replace(/^■/, "")}
+        </h2>
       </div>
       <div
+        className="px-2 sm:px-4"
         style={{
           maxWidth: "940px",
           margin: "0 auto",
-          padding: "8px 0 0 0",
+          paddingTop: "8px",
+          boxSizing: "border-box",
           width: "100%",
         }}
       >
@@ -88,6 +85,14 @@ function BigCategoryArea({ id, color, label, children }: { id: string; color: st
       <style jsx>{`
         .big-category-area {
           box-sizing: border-box;
+          width: calc(100% + 1rem);
+          margin-left: -0.5rem;
+        }
+        @media (min-width: 640px) {
+          .big-category-area {
+            width: calc(100% + 2rem);
+            margin-left: -1rem;
+          }
         }
         @media (max-width: 900px) {
           .big-category-area {
@@ -102,6 +107,12 @@ function BigCategoryArea({ id, color, label, children }: { id: string; color: st
           }
         }
       `}</style>
+      <style jsx global>{`
+        .dark .big-category-area {
+          background: #0f172a !important;
+          color: #e2e8f0;
+        }
+      `}</style>
     </div>
   );
 }
@@ -109,9 +120,9 @@ function BigCategoryArea({ id, color, label, children }: { id: string; color: st
 // セクションタイトル
 function SectionTitle({ id, icon, children }: { id?: string; icon?: string; children: React.ReactNode }) {
   return (
-    <div id={id} style={{ scrollMarginTop: '80px' }} className="w-full flex items-center gap-2 bg-gradient-to-r from-blue-300/60 to-blue-50 border-l-8 border-blue-500 rounded px-4 py-2 my-5 shadow">
-      {icon && (<span className="material-symbols-outlined text-blue-600 text-2xl">{icon}</span>)}
-      <span className="text-2xl font-bold text-blue-900">{children}</span>
+    <div id={id} style={{ scrollMarginTop: '80px' }} className="w-full flex items-center gap-2 bg-gradient-to-r from-blue-300/60 to-blue-50 dark:from-blue-950/70 dark:to-slate-900 border-l-8 border-blue-500 dark:border-blue-400 rounded px-4 py-2 my-5 shadow">
+      {icon && (<span className="material-symbols-outlined text-blue-600 dark:text-blue-300 text-2xl">{icon}</span>)}
+      <span className="text-2xl font-bold text-blue-900 dark:text-blue-100">{children}</span>
     </div>
   );
 }
@@ -131,38 +142,38 @@ export default function BasicKnowledgePage() {
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
       </Head>
       <div className="mx-auto max-w-3xl px-2 sm:px-4 py-6">
-        <h1 className="text-3xl font-extrabold mb-4 text-blue-600 flex items-center gap-2">
-          <span className="material-symbols-outlined text-blue-500">menu_book</span>
+        <h1 className="text-3xl font-extrabold mb-4 text-blue-600 dark:text-blue-300 flex items-center gap-2">
+          <span className="material-symbols-outlined text-blue-500 dark:text-blue-300">menu_book</span>
           基礎知識
         </h1>
         {/* 目次 */}
         <div className="flex justify-center mb-6">
-          <div className="bg-white/80 border-2 border-blue-300 rounded-xl shadow px-6 py-4 max-w-md w-full">
-            <div className="text-lg font-bold text-blue-900 mb-2 text-center">基礎知識 目次</div>
+          <div className="bg-white/80 dark:bg-slate-900/80 border-2 border-blue-300 dark:border-slate-600 rounded-xl shadow px-6 py-4 max-w-md w-full">
+            <div className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-2 text-center">基礎知識 目次</div>
             <ul className="list-disc ml-6 text-base">
               <li>
-                <a href="#category-combat" className="text-blue-700 hover:underline">戦闘</a>
+                <a href="#category-combat" className="text-blue-700 dark:text-blue-300 hover:underline">戦闘</a>
                 <ul className="list-disc ml-5">
-                  <li><a href="#combat-rolls" className="text-blue-700 hover:underline">各ロールの特殊効果について</a></li>
-                  <li><a href="#daily-cactus" className="text-blue-700 hover:underline">火力の測定はサボテンで！</a></li>
+                  <li><a href="#combat-rolls" className="text-blue-700 dark:text-blue-300 hover:underline">各ロールの特殊効果について</a></li>
+                  <li><a href="#daily-cactus" className="text-blue-700 dark:text-blue-300 hover:underline">火力の測定はサボテンで！</a></li>
                 </ul>
               </li>
               <li>
-                <a href="#category-gacha" className="text-blue-700 hover:underline">ガチャ</a>
+                <a href="#category-gacha" className="text-blue-700 dark:text-blue-300 hover:underline">ガチャ</a>
                 <ul className="list-disc ml-5">
-                  <li><a href="#gacha-attribute" className="text-blue-700 hover:underline">属性は1つに絞ろう（メイン属性を決めよう）</a></li>
-                  <li><a href="#gacha-newest" className="text-blue-700 hover:underline">ガチャはメイン属性の最新キャラを引こう！</a></li>
-                  <li><a href="#gacha-pity" className="text-blue-700 hover:underline">限定ガチャの天井は全て共有</a></li>
-                  <li><a href="#gacha-orderelement" className="text-blue-700 hover:underline">新キャラクターの属性の実装順はほぼ固定</a></li>
-                  <li><a href="#gacha-period" className="text-blue-700 hover:underline">同属性のキャラは4～6ヵ月ごとに実装される</a></li>
-                  <li><a href="#gacha-metaout" className="text-blue-700 hover:underline">限定キャラは10か月程度で最適編成から外れる</a></li>
+                  <li><a href="#gacha-attribute" className="text-blue-700 dark:text-blue-300 hover:underline">属性は1つに絞ろう（メイン属性を決めよう）</a></li>
+                  <li><a href="#gacha-newest" className="text-blue-700 dark:text-blue-300 hover:underline">ガチャはメイン属性の最新キャラを引こう！</a></li>
+                  <li><a href="#gacha-pity" className="text-blue-700 dark:text-blue-300 hover:underline">限定ガチャの天井は全て共有</a></li>
+                  <li><a href="#gacha-orderelement" className="text-blue-700 dark:text-blue-300 hover:underline">新キャラクターの属性の実装順はほぼ固定</a></li>
+                  <li><a href="#gacha-period" className="text-blue-700 dark:text-blue-300 hover:underline">同属性のキャラは4～6ヵ月ごとに実装される</a></li>
+                  <li><a href="#gacha-metaout" className="text-blue-700 dark:text-blue-300 hover:underline">限定キャラは10か月程度で最適編成から外れる</a></li>
                 </ul>
               </li>
               <li>
-                <a href="#category-daily" className="text-blue-700 hover:underline">日常コンテンツ</a>
+                <a href="#category-daily" className="text-blue-700 dark:text-blue-300 hover:underline">日常コンテンツ</a>
                 <ul className="list-disc ml-5">
-                  <li><a href="#daily-update" className="text-blue-700 hover:underline">デイリーなどの更新は午前5時</a></li>
-                  <li><a href="#daily-guild" className="text-blue-700 hover:underline">ギルドは入り得</a></li>
+                  <li><a href="#daily-update" className="text-blue-700 dark:text-blue-300 hover:underline">デイリーなどの更新は午前5時</a></li>
+                  <li><a href="#daily-guild" className="text-blue-700 dark:text-blue-300 hover:underline">ギルドは入り得</a></li>
                 </ul>
               </li>
             </ul>
@@ -271,7 +282,7 @@ export default function BasicKnowledgePage() {
             2024年09月19日メリル・アムド実装 ⇒ 2025年7月29日シードル実装で外れる（313日）<br/>
             2024年07月02日アンカー実装 ⇒ 2025年6月24日アストール実装で外れる（357日）
             <br/><br/>
-            <span className="text-xs text-gray-500">　※エアプ：エアプレイの略。実際にはゲームをプレイしたことがないが、さも遊んだことがあるような調子でそのゲームを語る人のこと。</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">　※エアプ：エアプレイの略。実際にはゲームをプレイしたことがないが、さも遊んだことがあるような調子でそのゲームを語る人のこと。</span>
           </div>
           {/* ▲▲▲ ここまで追加分 ▲▲▲ */}
         </BigCategoryArea>

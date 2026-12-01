@@ -162,7 +162,7 @@ export default function NewVerInfo() {
         <meta name="description" content="幻塔 ver6.5 新アップデート内容まとめページ" />
       </Head>
       <div className="w-full max-w-full min-h-screen space-y-8 px-2 sm:px-6 py-4">
-        <h1 className="text-2xl sm:text-4xl font-bold mb-4 text-sky-700 drop-shadow flex items-center gap-2">
+        <h1 className="text-2xl sm:text-4xl font-bold mb-4 text-sky-700 dark:text-sky-300 drop-shadow flex items-center gap-2">
           🆕 ver6.5アップデート情報まとめ
         </h1>
 
@@ -185,22 +185,22 @@ export default function NewVerInfo() {
           <div className="flex gap-4 flex-wrap mb-4">
             <Link
               href="/weapons/ImperialStaff"
-              className="block bg-white rounded shadow hover:shadow-lg hover:ring-2 hover:ring-sky-400 transition-all px-4 py-3 w-64 text-center"
+              className="block bg-white dark:bg-slate-800 rounded shadow ring-1 ring-gray-200 dark:ring-slate-600 hover:shadow-lg hover:ring-2 hover:ring-sky-400 transition-all px-4 py-3 w-64 text-center"
             >
               <div className="flex flex-col items-center gap-2">
                 <Image src="/images/w_77_img.PNG" alt="ペインター武器" width={48} height={48} className="rounded border" unoptimized />
-                <span className="font-semibold text-sky-600">武器：オラクルセプター</span>
-                <div className="text-xs mt-1 text-gray-600">詳細ページへ</div>
+                <span className="font-semibold text-sky-600 dark:text-sky-300">武器：オラクルセプター</span>
+                <div className="text-xs mt-1 text-gray-600 dark:text-gray-300">詳細ページへ</div>
               </div>
             </Link>
             <Link
               href="/matrices/m_73"
-              className="block bg-white rounded shadow hover:shadow-lg hover:ring-2 hover:ring-sky-400 transition-all px-4 py-3 w-64 text-center"
+              className="block bg-white dark:bg-slate-800 rounded shadow ring-1 ring-gray-200 dark:ring-slate-600 hover:shadow-lg hover:ring-2 hover:ring-sky-400 transition-all px-4 py-3 w-64 text-center"
             >
               <div className="flex flex-col items-center gap-2">
                 <Image src="/images/m_73_img.PNG" alt="ペインターボリション" width={48} height={48} className="rounded border" unoptimized />
-                <span className="font-semibold text-sky-600">ボリション：万世の慈悲</span>
-                <div className="text-xs mt-1 text-gray-600">詳細ページへ</div>
+                <span className="font-semibold text-sky-600 dark:text-sky-300">ボリション：万世の慈悲</span>
+                <div className="text-xs mt-1 text-gray-600 dark:text-gray-300">詳細ページへ</div>
               </div>
             </Link>
           </div>
@@ -228,7 +228,7 @@ export default function NewVerInfo() {
               <Link
                 key={w.id}
                 href={`/weapons/${w.slug}`}
-                className="block bg-white rounded shadow hover:shadow-lg hover:ring-2 hover:ring-sky-400 transition-all p-3 text-center"
+                className="block bg-white dark:bg-slate-800 rounded shadow ring-1 ring-gray-200 dark:ring-slate-600 hover:shadow-lg hover:ring-2 hover:ring-sky-400 transition-all p-3 text-center"
               >
                 <div className="flex flex-col items-center">
                   <Image
@@ -239,8 +239,8 @@ export default function NewVerInfo() {
                     className="rounded border mb-2"
                     unoptimized
                   />
-                  <span className="font-semibold text-gray-800 mb-1">{w.name}</span>
-                  <span className="px-2 py-1 bg-yellow-200 text-yellow-800 text-sm rounded font-bold">
+                  <span className="font-semibold text-gray-800 dark:text-gray-200 mb-1">{w.name}</span>
+                  <span className="px-2 py-1 bg-yellow-200 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-sm rounded font-bold">
                     {typeof w.ratingScore === "number" ? `評価: ${w.ratingScore}` : "評価なし"}
                   </span>
                 </div>
@@ -254,18 +254,18 @@ export default function NewVerInfo() {
           <SectionTitle icon={<span title="カレンダー">🗓️</span>}>
             各種ガチャ日程
           </SectionTitle>
-          <div className="bg-gradient-to-br from-blue-50 to-cyan-100 border-l-4 border-blue-400 p-4 rounded mb-4">
-            <ul className="list-disc ml-6 text-gray-800 text-base sm:text-lg mb-4">
+          <div className="bg-gradient-to-br from-blue-50 to-cyan-100 dark:from-slate-800 dark:to-slate-900 border-l-4 border-blue-400 p-4 rounded mb-4">
+            <ul className="list-disc ml-6 text-gray-800 dark:text-gray-200 text-base sm:text-lg mb-4">
               {gachaDates.map((item, idx) => (
                 <li key={idx} className="mb-4">
                   <div className="font-semibold">{item.label}</div>
-                  <div className="ml-4 text-lg sm:text-2xl font-bold text-blue-700">{item.date}</div>
+                  <div className="ml-4 text-lg sm:text-2xl font-bold text-blue-700 dark:text-blue-300">{item.date}</div>
                 </li>
               ))}
             </ul>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-2">
               {costumeImages.map((img, idx) => (
-                <div key={idx} className="flex flex-col items-center bg-white rounded shadow p-2">
+                <div key={idx} className="flex flex-col items-center bg-white dark:bg-slate-800 rounded shadow p-2">
                   <div className="relative w-44 h-44 mb-2 rounded overflow-hidden border">
                     <Image
                       src={img.src}
@@ -276,8 +276,8 @@ export default function NewVerInfo() {
                       style={{ objectPosition: "center" }}
                     />
                   </div>
-                  <div className="text-base font-semibold text-gray-700 text-center">{img.label}</div>
-                  <div className="text-lg sm:text-2xl font-bold text-blue-700 text-center">{img.date}</div>
+                  <div className="text-base font-semibold text-gray-700 dark:text-gray-300 text-center">{img.label}</div>
+                  <div className="text-lg sm:text-2xl font-bold text-blue-700 dark:text-blue-300 text-center">{img.date}</div>
                 </div>
               ))}
             </div>
@@ -289,7 +289,7 @@ export default function NewVerInfo() {
           <SectionTitle icon={<span title="バージョンカレンダー">📅</span>}>
             Ver6.5_バージョンカレンダー
           </SectionTitle>
-          <div className="bg-gradient-to-br from-pink-50 to-amber-50 border-l-4 border-pink-400 p-4 rounded mb-4 flex flex-col items-center">
+          <div className="bg-gradient-to-br from-pink-50 to-amber-50 dark:from-slate-800 dark:to-slate-900 border-l-4 border-pink-400 p-4 rounded mb-4 flex flex-col items-center">
             <div
               className="relative w-full max-w-3xl h-80 sm:h-[36rem] rounded-lg overflow-hidden shadow cursor-pointer transition hover:shadow-2xl"
               title="クリックで拡大"
@@ -305,7 +305,7 @@ export default function NewVerInfo() {
                 priority
               />
             </div>
-            <div className="text-xs text-gray-500 mt-1">(画像をクリックで拡大表示できます)</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">(画像をクリックで拡大表示できます)</div>
           </div>
           <CalendarModal
             isOpen={calendarOpen}
@@ -319,14 +319,14 @@ export default function NewVerInfo() {
           <SectionTitle icon={<span title="お知らせ">📝</span>}>
             その他様々な追加あり
           </SectionTitle>
-          <div className="bg-gray-50 border-l-4 border-sky-400 p-4 rounded mb-2">
+          <div className="bg-gray-50 dark:bg-slate-800 border-l-4 border-sky-400 p-4 rounded mb-2">
             詳しくは公式のお知らせをチェック！
           </div>
           <a
             href="https://tof.perfectworld.com/jp/news/notice/20261120/265155.shtml"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block text-sky-700 underline font-bold"
+            className="inline-block text-sky-700 dark:text-sky-300 underline font-bold"
           >
             公式のお知らせはこちら
           </a>

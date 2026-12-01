@@ -24,7 +24,7 @@ export default function About() {
         </p>
         <p>
           サイトやコンテンツに関するお問い合わせは、
-          <a href="/contact" className="text-blue-600 underline mx-1">お問い合わせページ</a>
+          <a href="/contact" className="text-blue-600 dark:text-blue-400 underline mx-1">お問い合わせページ</a>
           よりお願いいたします。
         </p>
       </main>

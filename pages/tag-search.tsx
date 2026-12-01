@@ -348,10 +348,11 @@ const TagSearchPage: React.FC = () => {
   };
 
   const cardStyle: React.CSSProperties = {
-    border: '1px solid #ccc',
+    border: '1px solid var(--border-color)',
     borderRadius: 8,
     padding: 12,
-    background: '#fff',
+    background: 'var(--surface-bg)',
+    color: 'var(--text-color)',
     boxShadow: '2px 2px 6px rgba(0,0,0,0.1)',
   };
   const imgStyle: React.CSSProperties = { width: 64, height: 64, objectFit: 'cover', marginRight: 16 };
@@ -376,9 +377,9 @@ const TagSearchPage: React.FC = () => {
               style={{
                 margin: 4,
                 padding: '6px 10px',
-                background: selectedTypes.includes(type) ? '#f39c12' : '#ccc',
-                color: '#000',
-                border: 'none',
+                background: selectedTypes.includes(type) ? '#f39c12' : 'var(--surface-bg)',
+                color: selectedTypes.includes(type) ? '#000' : 'var(--text-color)',
+                border: '1px solid var(--border-color)',
                 borderRadius: 4,
               }}
             >
@@ -391,13 +392,27 @@ const TagSearchPage: React.FC = () => {
         <div>
           <button
             onClick={() => setTagSearchMode('AND')}
-            style={{ margin: 4, padding: '4px 10px', background: tagSearchMode === 'AND' ? '#2ecc71' : '#ccc', borderRadius: 4 }}
+            style={{
+              margin: 4,
+              padding: '4px 10px',
+              background: tagSearchMode === 'AND' ? '#2ecc71' : 'var(--surface-bg)',
+              color: tagSearchMode === 'AND' ? '#000' : 'var(--text-color)',
+              border: '1px solid var(--border-color)',
+              borderRadius: 4
+            }}
           >
             AND検索
           </button>
           <button
             onClick={() => setTagSearchMode('OR')}
-            style={{ margin: 4, padding: '4px 10px', background: tagSearchMode === 'OR' ? '#2ecc71' : '#ccc', borderRadius: 4 }}
+            style={{
+              margin: 4,
+              padding: '4px 10px',
+              background: tagSearchMode === 'OR' ? '#2ecc71' : 'var(--surface-bg)',
+              color: tagSearchMode === 'OR' ? '#000' : 'var(--text-color)',
+              border: '1px solid var(--border-color)',
+              borderRadius: 4
+            }}
           >
             OR検索
           </button>
@@ -411,9 +426,9 @@ const TagSearchPage: React.FC = () => {
               style={{
                 margin: 4,
                 padding: '4px 8px',
-                background: selectedTags.includes(tag) ? '#0070f3' : '#eaeaea',
-                color: selectedTags.includes(tag) ? '#fff' : '#000',
-                border: 'none',
+                background: selectedTags.includes(tag) ? '#0070f3' : 'var(--surface-muted)',
+                color: selectedTags.includes(tag) ? '#fff' : 'var(--text-color)',
+                border: '1px solid var(--border-color)',
                 borderRadius: 4,
               }}
             >
@@ -422,7 +437,7 @@ const TagSearchPage: React.FC = () => {
           ))}
         </div>
 
-        <hr />
+        <hr className="border-outline" />
         <h2>検索結果</h2>
         <div style={{ overflowX: "auto" }}>
           {renderResults()}

@@ -11,9 +11,9 @@ const ExplorationMap = dynamic(() => import('@/components/maps/ExplorationMap'),
 // セクションタイトル（見本に合わせた装飾）
 function SectionTitle({ icon, children }: { icon?: string; children: React.ReactNode }) {
   return (
-    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-pink-300/60 to-pink-50 border-l-8 border-pink-500 rounded px-4 py-2 my-5 shadow">
-      {icon && <span className="material-symbols-outlined text-pink-600 text-2xl">{icon}</span>}
-      <span className="text-2xl font-bold text-pink-900">{children}</span>
+    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-pink-300/60 to-pink-50 dark:from-pink-950 dark:to-slate-800 border-l-8 border-pink-500 rounded px-4 py-2 my-5 shadow">
+      {icon && <span className="material-symbols-outlined text-pink-600 dark:text-pink-300 text-2xl">{icon}</span>}
+      <span className="text-2xl font-bold text-pink-900 dark:text-pink-100">{children}</span>
     </div>
   );
 }
@@ -49,7 +49,7 @@ function CaptionedImage({
         />
       </div>
       {caption && (
-        <div className="bg-pink-50 px-2 py-1 text-xs text-pink-800 border-t border-pink-200 w-full text-center">
+        <div className="bg-pink-50 dark:bg-pink-950 px-2 py-1 text-xs text-pink-800 dark:text-pink-200 border-t border-pink-200 dark:border-pink-800 w-full text-center">
           {caption}
         </div>
       )}
@@ -113,11 +113,11 @@ function Modal({
       tabIndex={-1}
     >
       <div
-        className="relative bg-white rounded-lg p-2 shadow-lg max-w-4xl w-[96vw] max-h-[90vh] flex flex-col items-center"
+        className="relative bg-surface text-content rounded-lg p-2 shadow-lg max-w-4xl w-[96vw] max-h-[90vh] flex flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
         <button
-          className="absolute top-2 right-2 text-2xl text-gray-700 hover:text-red-600"
+          className="absolute top-2 right-2 text-2xl text-content hover:text-red-600"
           onClick={onClose}
           aria-label="閉じる"
           type="button"
@@ -125,7 +125,7 @@ function Modal({
           ×
         </button>
         <div className="relative w-full h-[60vh] min-h-[300px] max-h-[72vh]">
-          <Image src={src} alt={alt} fill className="object-contain" sizes="90vw" style={{ background: "#fff" }} />
+          <Image src={src} alt={alt} fill className="object-contain" sizes="90vw" style={{ background: "var(--surface-bg)" }} />
         </div>
       </div>
     </div>
@@ -156,9 +156,9 @@ export default function KailoBrightonZoneEXpointPage() {
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
       </Head>
 
-      <div className="mx-auto max-w-3xl px-2 sm:px-4 py-6">
-        <h1 className="text-3xl font-extrabold mb-4 text-pink-600 flex items-center gap-2">
-          <span className="material-symbols-outlined text-pink-500">map</span>
+      <div className="mx-auto max-w-3xl px-2 sm:px-4 py-6 text-content">
+        <h1 className="text-3xl font-extrabold mb-4 text-pink-600 dark:text-pink-300 flex items-center gap-2">
+          <span className="material-symbols-outlined text-pink-500 dark:text-pink-300">map</span>
           探索マップ「キルオ：ブライトン区」
         </h1>
 

@@ -49,7 +49,7 @@ export default function CNCharacterPage() {
                   <h1 className="text-2xl sm:text-3xl font-bold">
                     {chara.name}
                     {chara.subName && (
-                      <span className="ml-2 text-base text-gray-500">（{chara.subName}）</span>
+                      <span className="ml-2 text-base text-muted">（{chara.subName}）</span>
                     )}
                   </h1>
                   <div className="flex gap-4 items-start flex-wrap">
@@ -136,7 +136,7 @@ export default function CNCharacterPage() {
                 <p className="mt-1 text-sm">{renderWithBr(chara.avatarTrait)}</p>
               </section>
 
-              <div className="text-gray-500 text-xs mt-8">
+              <div className="text-muted text-xs mt-8">
                 ※内容は大陸版（CN）準拠・非公式情報です。実装時に変更される可能性があります。
               </div>
             </>

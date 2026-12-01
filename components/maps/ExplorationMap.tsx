@@ -121,17 +121,17 @@ export default function ExplorationMap({
   return (
     <div className="max-w-4xl mx-auto w-full">
       {/* ヘッダ部分（他マップへのリンクは不要とのことで削除） */}
-      <div className="p-3 bg-gray-100 border-b border-gray-300">
+      <div className="p-3 bg-surface-muted text-content border-b border-outline">
         <div className="flex items-center justify-between flex-wrap gap-4 mb-2">
-          <div className="text-lg font-bold text-gray-800">{mapTitle}</div>
+          <div className="text-lg font-bold text-content">{mapTitle}</div>
         </div>
 
-        <div className="text-xs sm:text-sm text-gray-700 mb-2">
+        <div className="text-xs sm:text-sm text-content mb-2">
           マーカークリックで「取得済み／未取得」切替。<br />
           アイコン種別表示の切替も可能です。<br />
           他エリアのマップは今後実装予定
         </div>
-        <div className="bg-white bg-opacity-80 px-2 py-1 flex flex-wrap gap-4 items-center">
+        <div className="bg-surface px-2 py-1 flex flex-wrap gap-4 items-center text-content">
           {Object.entries(progress).map(([icon, { total, collected }]) => (
             <div key={icon} className="flex items-center gap-1">
               <label className="flex items-center gap-1 cursor-pointer">
@@ -202,7 +202,7 @@ export default function ExplorationMap({
                     <p className="whitespace-pre-line">{point.description}</p>
                     <button
                       onClick={() => toggleCollected(point.id)}
-                      className="mt-1 px-2 py-1 bg-cyan-50 border border-cyan-600 rounded text-xs hover:bg-cyan-100"
+                      className="mt-1 px-2 py-1 bg-cyan-50 dark:bg-cyan-950 border border-cyan-600 dark:border-cyan-400 rounded text-xs text-cyan-900 dark:text-cyan-100 hover:bg-cyan-100 dark:hover:bg-cyan-900"
                     >
                       {collected[point.id] ? '未取得にする' : '取得済みにする'}
                     </button>
@@ -216,8 +216,8 @@ export default function ExplorationMap({
 
       {/* 動画部分 */}
       {mapVideoMap[mapId] && (
-        <div className="p-4 bg-blue-50 mt-4 rounded-lg">
-          <h3 className="text-base sm:text-lg font-bold text-gray-700 mb-3">
+        <div className="p-4 bg-blue-50 dark:bg-blue-950 text-content mt-4 rounded-lg">
+          <h3 className="text-base sm:text-lg font-bold text-content mb-3">
             🔍 探索解説動画
           </h3>
           <div className="relative w-full" style={{ paddingBottom: "56.25%", height: 0 }}>

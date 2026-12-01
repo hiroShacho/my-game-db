@@ -59,33 +59,33 @@ export default function RaidIndexPage() {
           <Link
             key={weeklyRaid?.key}
             href={weeklyRaid?.href ?? "/raid/TrafficControl"}
-            className="group bg-white rounded-lg shadow-lg p-4 hover:-translate-y-1 hover:shadow-2xl transition flex flex-col items-center border-2 border-emerald-400"
+            className="group bg-surface text-content rounded-lg shadow-lg p-4 hover:-translate-y-1 hover:shadow-2xl transition flex flex-col items-center border-2 border-emerald-400"
           >
             <Image src={weeklyRaid?.img ?? "/raid/TrafficControl.PNG"} alt={weeklyRaid?.title ?? "交通管制"} width={200} height={112} className="rounded mb-2" />
-            <span className="text-lg font-bold text-emerald-800 group-hover:text-emerald-600">
+            <span className="text-lg font-bold text-emerald-800 dark:text-emerald-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-200">
               {weeklyRaid?.title ?? "交通管制"}
             </span>
-            <span className="text-xs text-emerald-700 mt-2 bg-emerald-100 rounded px-2 py-1">{weeklyRaid?.status ?? "未開催"}</span>
+            <span className="text-xs text-emerald-700 dark:text-emerald-200 mt-2 bg-emerald-100 dark:bg-emerald-900 rounded px-2 py-1">{weeklyRaid?.status ?? "未開催"}</span>
           </Link>
           {/* 限定討伐 */}
           {limitedRaid?.status === "開催中" ? (
             <Link
               key={limitedRaid.key}
               href={limitedRaid.href}
-              className="group bg-white rounded-lg shadow-lg p-4 hover:-translate-y-1 hover:shadow-2xl transition flex flex-col items-center border-2 border-yellow-400"
+              className="group bg-surface text-content rounded-lg shadow-lg p-4 hover:-translate-y-1 hover:shadow-2xl transition flex flex-col items-center border-2 border-yellow-400"
             >
               <Image src={limitedRaid.img} alt={limitedRaid.title} width={200} height={112} className="rounded mb-2" />
-              <span className="text-lg font-bold text-yellow-900 group-hover:text-yellow-700">
+              <span className="text-lg font-bold text-yellow-900 dark:text-yellow-300 group-hover:text-yellow-700 dark:group-hover:text-yellow-200">
                 {limitedRaid.title}
               </span>
-              <span className="text-xs text-yellow-900 mt-2 bg-yellow-200 rounded px-2 py-1">{limitedRaid.status}</span>
+              <span className="text-xs text-yellow-900 dark:text-yellow-200 mt-2 bg-yellow-200 dark:bg-yellow-900 rounded px-2 py-1">{limitedRaid.status}</span>
             </Link>
           ) : (
-            <div className="flex flex-col items-center justify-center bg-gray-50 border-2 border-yellow-400 rounded-lg shadow-lg h-[184px]">
-              <span className="text-sm font-bold text-yellow-900 mb-2">
+            <div className="flex flex-col items-center justify-center bg-surface-muted text-content border-2 border-yellow-400 rounded-lg shadow-lg h-[184px]">
+              <span className="text-sm font-bold text-yellow-900 dark:text-yellow-300 mb-2">
                 限定討伐
               </span>
-              <span className="text-sm font-bold text-yellow-900 mb-2">
+              <span className="text-sm font-bold text-yellow-900 dark:text-yellow-300 mb-2">
                 {limitedRaid?.status ?? "未開催"}
               </span>
             </div>
@@ -94,13 +94,13 @@ export default function RaidIndexPage() {
 
         {/* ▼アーカイブ/過去の討伐作戦 */}
         <section>
-          <h2 className="text-lg font-semibold text-emerald-700 mb-2">過去の討伐作戦アーカイブ</h2>
+          <h2 className="text-lg font-semibold text-emerald-700 dark:text-emerald-300 mb-2">過去の討伐作戦アーカイブ</h2>
           <div className="grid grid-cols-2 gap-4">
             {archiveRaids.map((raid) => (
               <Link
                 key={raid.key}
                 href={raid.href}
-                className="group bg-white border-2 border-emerald-400 rounded flex flex-col items-center justify-center h-28 hover:-translate-y-1 hover:shadow-xl transition"
+                className="group bg-surface text-content border-2 border-emerald-400 rounded flex flex-col items-center justify-center h-28 hover:-translate-y-1 hover:shadow-xl transition"
               >
                 <Image
                   src={raid.img}
@@ -110,12 +110,12 @@ export default function RaidIndexPage() {
                   className="rounded mb-1"
                   style={{ objectFit: "contain", maxHeight: "60px" }}
                 />
-                <span className="text-sm font-bold text-emerald-800 group-hover:text-emerald-600">
-                  {raid.title}<br /><span className="text-xs text-emerald-500">(詳細ページへ)</span>
+                <span className="text-sm font-bold text-emerald-800 dark:text-emerald-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-200">
+                  {raid.title}<br /><span className="text-xs text-emerald-500 dark:text-emerald-400">(詳細ページへ)</span>
                 </span>
               </Link>
             ))}
-            <div className="bg-gray-100 border-2 border-dashed border-gray-300 rounded flex items-center justify-center h-28 text-gray-400 font-bold">
+            <div className="bg-surface-muted border-2 border-dashed border-outline rounded flex items-center justify-center h-28 text-muted font-bold">
               随時追加予定
             </div>
           </div>

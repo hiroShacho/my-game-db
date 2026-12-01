@@ -8,11 +8,10 @@ export default function StarRating({ score = 0, size = 24 }: Props) {
   const halfStar = score - fullStars >= 0.5 ? 1 : 0;
   const emptyStars = 5 - fullStars - halfStar;
 
-  // 星の色
-  const color = "#222";
-  const emptyColor = "#ccc";
+  const color = "var(--text-color)";
+  const emptyColor = "var(--border-color)";
 
-  // 半分星はCSSグラデーションで左半分黒(#222)、右半分灰色(#ccc)
+  // 半分星はグラデーションで塗りつぶし部分と空部分を表現
   const halfStarStyle: React.CSSProperties = {
     width: size,
     height: size,

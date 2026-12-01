@@ -24,11 +24,11 @@ function Modal({
       tabIndex={-1}
     >
       <div
-        className="relative bg-white rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]"
+        className="relative bg-white dark:bg-slate-800 rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]"
         onClick={e => e.stopPropagation()}
       >
         <button
-          className="absolute top-2 right-2 text-2xl text-gray-700 hover:text-red-600"
+          className="absolute top-2 right-2 text-2xl text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400"
           onClick={onClose}
           aria-label="閉じる"
           type="button"
@@ -40,8 +40,7 @@ function Modal({
             src={src}
             alt={alt}
             fill
-            className="object-contain"
-            style={{ background: "#fff" }}
+            className="object-contain bg-white dark:bg-slate-900"
             sizes="100vw"
             priority={false}
           />
@@ -70,12 +69,11 @@ function CaptionedImage({
   return (
     <div className="flex flex-col items-center my-4 w-full">
       <div
-        className="relative rounded-lg shadow border-2 border-orange-300 overflow-hidden bg-white cursor-pointer"
+        className="relative rounded-lg shadow border-2 border-orange-300 dark:border-orange-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer"
         style={{
           width: w,
           maxWidth: "98vw",
           aspectRatio: `${w} / ${h}`,
-          background: "#fff",
         }}
         onClick={onClick}
         title="クリックで拡大"
@@ -91,7 +89,7 @@ function CaptionedImage({
           クリックで拡大
         </span>
       </div>
-      <div className="bg-orange-50 px-4 py-1 text-xs text-orange-800 border-t border-orange-200 w-full text-center max-w-xl">
+      <div className="bg-orange-50 dark:bg-slate-800 px-4 py-1 text-xs text-orange-800 dark:text-orange-200 border-t border-orange-200 dark:border-orange-700 w-full text-center max-w-xl">
         {caption}
       </div>
     </div>
@@ -115,12 +113,11 @@ function RowImages({
       {images.slice(0, 2).map((img) => (
         <div key={img.src} className="flex flex-col items-center">
           <div
-            className="relative rounded-lg shadow border-2 border-orange-200 overflow-hidden bg-white cursor-pointer"
+            className="relative rounded-lg shadow border-2 border-orange-200 dark:border-orange-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer"
             style={{
               width: w,
               maxWidth: "96vw",
               aspectRatio: `${w} / ${h}`,
-              background: "#fff",
             }}
             onClick={() => onClick && onClick(img.src, img.alt)}
             title="クリックで拡大"
@@ -136,7 +133,7 @@ function RowImages({
               クリックで拡大
             </span>
           </div>
-          <div className="bg-orange-50 px-2 py-1 text-xs text-orange-800 border-t border-orange-200 w-full text-center max-w-xs">
+          <div className="bg-orange-50 dark:bg-slate-800 px-2 py-1 text-xs text-orange-800 dark:text-orange-200 border-t border-orange-200 dark:border-orange-700 w-full text-center max-w-xs">
             {img.caption}
           </div>
         </div>
@@ -148,11 +145,11 @@ function RowImages({
 // セクションタイトル
 function SectionTitle({ icon, children }: { icon?: string; children: React.ReactNode }) {
   return (
-    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-orange-300/60 to-orange-50 border-l-8 border-orange-500 rounded px-4 py-2 my-5 shadow">
+    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-orange-300/60 to-orange-50 dark:from-orange-950/70 dark:to-slate-900 border-l-8 border-orange-500 dark:border-orange-400 rounded px-4 py-2 my-5 shadow">
       {icon && (
-        <span className="material-symbols-outlined text-orange-600 text-2xl">{icon}</span>
+        <span className="material-symbols-outlined text-orange-600 dark:text-orange-300 text-2xl">{icon}</span>
       )}
-      <span className="text-2xl font-bold text-orange-900">{children}</span>
+      <span className="text-2xl font-bold text-orange-900 dark:text-orange-100">{children}</span>
     </div>
   );
 }
@@ -178,13 +175,13 @@ export default function DistributionPage() {
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
       </Head>
       <div className="mx-auto max-w-3xl px-2 sm:px-4 py-6">
-        <h1 className="text-3xl font-extrabold mb-4 text-orange-600 flex items-center gap-2">
-          <span className="material-symbols-outlined text-orange-500">shield</span>
+        <h1 className="text-3xl font-extrabold mb-4 text-orange-600 dark:text-orange-300 flex items-center gap-2">
+          <span className="material-symbols-outlined text-orange-500 dark:text-orange-300">shield</span>
           防具厳選について
         </h1>
 
         <SectionTitle icon="info">始めに</SectionTitle>
-        <div className="mb-4 text-base text-gray-800">
+        <div className="mb-4 text-base text-gray-800 dark:text-gray-200">
           幻塔における防具厳選は戦闘で火力を出すために最も重要な要素となっている。<br />
           どれだけ武器やボリションに課金しても、防具の厳選が進んでいなければ最前線のプレイヤーが出す火力には一生追いつくことはできない。<br />
           また、防具厳選は課金で多少は楽を出来るようになっているが、それだけで運要素の壁を超えるのは正直難しい。<br />

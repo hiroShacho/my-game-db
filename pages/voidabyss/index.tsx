@@ -18,15 +18,15 @@ const CollapsibleSection = ({
   return (
     <section className="mb-4">
       <button
-        className="flex items-center gap-2 text-lg sm:text-xl font-bold bg-sky-100 border-b-2 border-sky-300 w-full px-4 py-2 rounded-t-md focus:outline-none"
+        className="flex items-center gap-2 text-lg sm:text-xl font-bold bg-sky-100 dark:bg-sky-950 text-content border-b-2 border-sky-300 dark:border-sky-800 w-full px-4 py-2 rounded-t-md focus:outline-none"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <span className="material-symbols-outlined text-sky-500">{open ? "expand_less" : "expand_more"}</span>
+        <span className="material-symbols-outlined text-sky-500 dark:text-sky-300">{open ? "expand_less" : "expand_more"}</span>
         {title}
       </button>
       {open && (
-        <div className="bg-white border border-t-0 border-sky-200 rounded-b-md px-4 py-4">{children}</div>
+        <div className="bg-surface text-content border border-t-0 border-sky-200 dark:border-sky-800 rounded-b-md px-4 py-4">{children}</div>
       )}
     </section>
   );
@@ -53,11 +53,11 @@ const Modal = ({
       tabIndex={-1}
     >
       <div
-        className="relative bg-white rounded-lg p-2 shadow-lg w-full h-full max-w-[98vw] max-h-[98vh] flex flex-col items-center justify-center sm:max-w-4xl sm:w-[96vw] sm:h-auto"
+        className="relative bg-surface text-content rounded-lg p-2 shadow-lg w-full h-full max-w-[98vw] max-h-[98vh] flex flex-col items-center justify-center sm:max-w-4xl sm:w-[96vw] sm:h-auto"
         onClick={e => e.stopPropagation()}
       >
         <button
-          className="absolute top-2 right-2 text-2xl text-gray-700 hover:text-red-600"
+          className="absolute top-2 right-2 text-2xl text-content hover:text-red-600"
           onClick={onClose}
           aria-label="閉じる"
           type="button"
@@ -70,7 +70,7 @@ const Modal = ({
             alt={alt}
             fill
             className="object-contain"
-            style={{ background: "#fff" }}
+            style={{ background: "var(--surface-bg)" }}
             sizes="100vw"
             priority={false}
           />
@@ -99,7 +99,7 @@ function CaptionedImage({
   return (
     <div className="flex flex-col items-center my-4">
       <div
-        className="relative rounded-lg shadow border-2 border-sky-300 overflow-hidden bg-white cursor-pointer"
+        className="relative rounded-lg shadow border-2 border-sky-300 overflow-hidden bg-surface cursor-pointer"
         style={{ width: w, height: h, maxWidth: "100%" }}
         onClick={onClick}
         title="クリックで拡大"
@@ -109,7 +109,7 @@ function CaptionedImage({
           クリックで拡大
         </span>
       </div>
-      <div className="bg-sky-50 px-2 py-1 text-xs text-sky-800 border-t border-sky-200 w-full text-center max-w-xl">
+      <div className="bg-sky-50 dark:bg-sky-950 px-2 py-1 text-xs text-sky-800 dark:text-sky-200 border-t border-sky-200 dark:border-sky-800 w-full text-center max-w-xl">
         {caption}
       </div>
     </div>
@@ -133,7 +133,7 @@ function RowImages({
       {items.map((img, i) => (
         <div key={img.src} className="flex flex-col items-center">
           <div
-            className="relative rounded-lg shadow border-2 border-sky-200 overflow-hidden bg-white cursor-pointer"
+            className="relative rounded-lg shadow border-2 border-sky-200 dark:border-sky-800 overflow-hidden bg-surface cursor-pointer"
             style={{ width: w, height: h, maxWidth: "100%" }}
             onClick={() => onClick && onClick(img.src, img.alt)}
             title="クリックで拡大"
@@ -144,7 +144,7 @@ function RowImages({
             </span>
           </div>
           {img.caption && (
-            <div className="bg-sky-50 px-2 py-1 text-xs text-sky-800 border-t border-sky-200 w-full text-center max-w-xs">
+            <div className="bg-sky-50 dark:bg-sky-950 px-2 py-1 text-xs text-sky-800 dark:text-sky-200 border-t border-sky-200 dark:border-sky-800 w-full text-center max-w-xs">
               {img.caption}
             </div>
           )}
@@ -179,7 +179,7 @@ export default function VoidAbyssPage() {
         <meta name="description" content="幻塔『虚空のアビス』の基本説明、進め方、技術バフ・ステージバフ一覧、ソロ攻略のポイントを解説！" />
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
       </Head>
-      <div className="w-full max-w-full min-h-screen space-y-8 px-2 sm:px-6 py-4">
+      <div className="w-full max-w-full min-h-screen space-y-8 px-2 sm:px-6 py-4 text-content">
         {/* ヒーローヘッダー */}
         <div className="relative w-full h-40 sm:h-60 overflow-hidden rounded-lg shadow mb-6 flex items-center justify-center bg-gradient-to-r from-sky-400 to-blue-100">
           <Image
@@ -204,7 +204,7 @@ export default function VoidAbyssPage() {
         <CollapsibleSection
           title={
             <span>
-              <span className="material-symbols-outlined text-sky-400 align-middle mr-2">info</span>
+              <span className="material-symbols-outlined text-sky-400 dark:text-sky-300 align-middle mr-2">info</span>
               基本説明（ここをクリックで展開・収納）
             </span>
           }
@@ -408,7 +408,7 @@ export default function VoidAbyssPage() {
         {/* おススメの技術バフ */}
         <section>
           <div className="flex items-center gap-2 mb-2 pl-3" style={{ borderLeft: "8px solid #17e6a7", borderBottom: "2.5px solid #17e6a7", paddingBottom: 2, width: "fit-content" }}>
-            <span className="material-symbols-outlined text-emerald-500 text-2xl">star</span>
+            <span className="material-symbols-outlined text-emerald-500 dark:text-emerald-300 text-2xl">star</span>
             <h2 className="text-lg sm:text-xl font-semibold mb-0">おススメの技術バフ</h2>
           </div>
           <div className="mb-3">
@@ -483,31 +483,31 @@ export default function VoidAbyssPage() {
         {/* 技術バフ一覧 */}
         <section>
           <div className="flex items-center gap-2 mb-2 pl-3" style={{ borderLeft: "8px solid #17e6a7", borderBottom: "2.5px solid #17e6a7", paddingBottom: 2, width: "fit-content" }}>
-            <span className="material-symbols-outlined text-blue-500 text-2xl">list</span>
+            <span className="material-symbols-outlined text-blue-500 dark:text-blue-300 text-2xl">list</span>
             <h2 className="text-lg sm:text-xl font-semibold mb-0">技術バフ一覧</h2>
           </div>
-          <div className="mb-2 text-base text-gray-700 font-semibold">
+          <div className="mb-2 text-base text-content font-semibold">
             バフは3つのタイプで分かれているが、バフガチャからは指定のタイプ以外のバフも出てくる。<br />
             また、完全計算・重量装甲・治療過多はバフプレビューに乗っていないので注意。<br />
-            <span className="text-xs text-gray-500 font-normal">補足①：元素コアの原子核ダメージUPは元素集結のダメージを強化するバフ</span>
+            <span className="text-xs text-muted font-normal">補足①：元素コアの原子核ダメージUPは元素集結のダメージを強化するバフ</span>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-[600px] w-full bg-white shadow rounded mb-4">
+            <table className="min-w-[600px] w-full bg-surface text-content border border-outline shadow rounded mb-4">
               <thead>
-                <tr className="bg-sky-100 text-xs sm:text-sm">
-                  <th className="px-2 py-1 border">バフ名</th>
-                  <th className="px-2 py-1 border">タイプ</th>
-                  <th className="px-2 py-1 border">効果</th>
-                  <th className="px-2 py-1 border">リサイクル</th>
+                <tr className="bg-sky-100 dark:bg-sky-950 text-xs sm:text-sm">
+                  <th className="px-2 py-1 border border-outline">バフ名</th>
+                  <th className="px-2 py-1 border border-outline">タイプ</th>
+                  <th className="px-2 py-1 border border-outline">効果</th>
+                  <th className="px-2 py-1 border border-outline">リサイクル</th>
                 </tr>
               </thead>
               <tbody>
                 {techBuffs.map((buff, i) => (
-                  <tr key={buff.name} className={i % 2 === 0 ? "bg-white" : "bg-sky-50"}>
-                    <td className="px-2 py-1 border">{buff.name}</td>
-                    <td className="px-2 py-1 border">{buff.type}</td>
-                    <td className="px-2 py-1 border">{buff.effect}</td>
-                    <td className="px-2 py-1 border">{buff.recycle}</td>
+                  <tr key={buff.name} className={i % 2 === 0 ? "bg-surface" : "bg-surface-muted"}>
+                    <td className="px-2 py-1 border border-outline">{buff.name}</td>
+                    <td className="px-2 py-1 border border-outline">{buff.type}</td>
+                    <td className="px-2 py-1 border border-outline">{buff.effect}</td>
+                    <td className="px-2 py-1 border border-outline">{buff.recycle}</td>
                   </tr>
                 ))}
               </tbody>
@@ -518,28 +518,28 @@ export default function VoidAbyssPage() {
         {/* ステージバフ一覧 */}
         <section>
           <div className="flex items-center gap-2 mb-2 pl-3" style={{ borderLeft: "8px solid #17e6a7", borderBottom: "2.5px solid #17e6a7", paddingBottom: 2, width: "fit-content" }}>
-            <span className="material-symbols-outlined text-cyan-600 text-2xl">layers</span>
+            <span className="material-symbols-outlined text-cyan-600 dark:text-cyan-300 text-2xl">layers</span>
             <h2 className="text-lg sm:text-xl font-semibold mb-0">ステージバフ一覧</h2>
           </div>
-          <div className="mb-2 text-base text-gray-700 font-semibold">
+          <div className="mb-2 text-base text-content font-semibold">
             どれか1種類でも3スタック所持していれば祈願バフが発動する。<br />
-            <span className="text-xs text-gray-500 font-normal">祈願：味方の攻撃力+10%、HP+15%。祈願を発動している味方の数だけ有効。</span>
+            <span className="text-xs text-muted font-normal">祈願：味方の攻撃力+10%、HP+15%。祈願を発動している味方の数だけ有効。</span>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-[400px] w-full bg-white shadow rounded mb-4">
+            <table className="min-w-[400px] w-full bg-surface text-content border border-outline shadow rounded mb-4">
               <thead>
-                <tr className="bg-sky-100 text-xs sm:text-sm">
-                  <th className="px-2 py-1 border">バフ名</th>
-                  <th className="px-2 py-1 border">効果</th>
-                  <th className="px-2 py-1 border">3スタック効果</th>
+                <tr className="bg-sky-100 dark:bg-sky-950 text-xs sm:text-sm">
+                  <th className="px-2 py-1 border border-outline">バフ名</th>
+                  <th className="px-2 py-1 border border-outline">効果</th>
+                  <th className="px-2 py-1 border border-outline">3スタック効果</th>
                 </tr>
               </thead>
               <tbody>
                 {stageBuffs.map((buff, i) => (
-                  <tr key={buff.name} className={i % 2 === 0 ? "bg-white" : "bg-sky-50"}>
-                    <td className="px-2 py-1 border">{buff.name}</td>
-                    <td className="px-2 py-1 border">{buff.effect}</td>
-                    <td className="px-2 py-1 border">{buff.effect_3stack}</td>
+                  <tr key={buff.name} className={i % 2 === 0 ? "bg-surface" : "bg-surface-muted"}>
+                    <td className="px-2 py-1 border border-outline">{buff.name}</td>
+                    <td className="px-2 py-1 border border-outline">{buff.effect}</td>
+                    <td className="px-2 py-1 border border-outline">{buff.effect_3stack}</td>
                   </tr>
                 ))}
               </tbody>
@@ -550,13 +550,13 @@ export default function VoidAbyssPage() {
         {/* ボス攻略 */}
         <section>
           <div className="flex items-center gap-2 mb-2 pl-3" style={{ borderLeft: "8px solid #17e6a7", borderBottom: "2.5px solid #17e6a7", paddingBottom: 2, width: "fit-content" }}>
-            <span className="material-symbols-outlined text-purple-500 text-2xl">shield_person</span>
+            <span className="material-symbols-outlined text-purple-500 dark:text-purple-300 text-2xl">shield_person</span>
             <h2 className="text-lg sm:text-xl font-semibold mb-0">ボス攻略</h2>
           </div>
-          <div className="mb-2 text-base text-gray-700 font-semibold">特に注意が必要なボスの情報を掲載</div>
+          <div className="mb-2 text-base text-content font-semibold">特に注意が必要なボスの情報を掲載</div>
           <div className="mb-6">
             <div className="mb-4">
-              <span className="font-bold text-lg text-purple-700">・ヨルムンガンド</span>
+              <span className="font-bold text-lg text-purple-700 dark:text-purple-300">・ヨルムンガンド</span>
               <div className="ml-4">
                 浸食ダメージが非常に厄介。<br />
                 ヨルムンガンドから受けるあらゆるダメージが継続ダメージに変換される上に、ヨルムンガンドが生成する紫色の床を踏んでいるとどんどんダメージを受ける。<br />
@@ -564,7 +564,7 @@ export default function VoidAbyssPage() {
               </div>
             </div>
             <div className="mb-4">
-              <span className="font-bold text-lg text-purple-700">・饕餮</span>
+              <span className="font-bold text-lg text-purple-700 dark:text-purple-300">・饕餮</span>
               <div className="ml-4">
                 ボスのいる戦闘エリアにワープすると速攻で探知されてこちらに向かってくる。<br />
                 そのため、先に剛毅がワープして饕餮を引き付けてから他のプレイヤーが入るようにしよう。<br />
@@ -573,7 +573,7 @@ export default function VoidAbyssPage() {
               </div>
             </div>
             <div className="mb-4">
-              <span className="font-bold text-lg text-purple-700">・刑天</span>
+              <span className="font-bold text-lg text-purple-700 dark:text-purple-300">・刑天</span>
               <div className="ml-4">
                 とにかく超高火力。<br />
                 下手な剛毅では一撃でやられてしまうことも。<br />
@@ -582,7 +582,7 @@ export default function VoidAbyssPage() {
               </div>
             </div>
             <div>
-              <span className="font-bold text-lg text-purple-700">・鉄俑</span>
+              <span className="font-bold text-lg text-purple-700 dark:text-purple-300">・鉄俑</span>
               <div className="ml-4">
                 とにかく高火力。<br />
                 攻撃範囲も広めで、さらにHPが減るとテリトリーを展開してダメージを軽減しながら攻撃してくる。<br />
@@ -600,7 +600,7 @@ export default function VoidAbyssPage() {
             <span className="material-symbols-outlined text-red-400 text-2xl">person_off</span>
             <h2 className="text-lg sm:text-xl font-semibold mb-0">ソロ攻略は難易度高め</h2>
           </div>
-          <div className="mb-2 text-sm text-gray-700">
+          <div className="mb-2 text-sm text-content">
             ソロでの攻略も可能だが、耐久力・火力ともに高めの水準を求められる上、ある程度使う武器も限られてくるのでハードルは高め。
           </div>
           <div className="w-full flex flex-col gap-8 items-center">
@@ -617,7 +617,7 @@ export default function VoidAbyssPage() {
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                    className="absolute top-0 left-0 w-full h-full rounded shadow border border-sky-200"
+                    className="absolute top-0 left-0 w-full h-full rounded shadow border border-sky-200 dark:border-sky-800"
                   />
                 </div>
               </div>
@@ -639,5 +639,4 @@ export default function VoidAbyssPage() {
 
 VoidAbyssPage.getLayout = function getLayout(page: React.ReactElement) {
   return <SidebarLayout>{page}</SidebarLayout>;
-
 };

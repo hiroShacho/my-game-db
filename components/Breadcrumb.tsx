@@ -412,7 +412,7 @@ export default function Breadcrumb() {
         <ol className="flex flex-wrap items-center space-x-1">
           {displayLabels.map((crumb, idx) => (
             <li key={crumb.href} className="flex items-center">
-              {idx > 0 && <span className="mx-1 text-gray-400">/</span>}
+              {idx > 0 && <span className="mx-1 text-muted">/</span>}
               <span>{getBreadcrumbLabel(crumb.part, crumb.parentPath, querySlug)}</span>
             </li>
           ))}
@@ -426,8 +426,8 @@ export default function Breadcrumb() {
       <ol className="flex flex-wrap items-center space-x-1">
         {displayLabels.map((crumb, idx) => (
           <li key={crumb.href} className="flex items-center">
-            {idx > 0 && <span className="mx-1 text-gray-400">/</span>}
-            <Link href={crumb.href} className="hover:underline text-blue-600">
+            {idx > 0 && <span className="mx-1 text-muted">/</span>}
+            <Link href={crumb.href} className="hover:underline text-theme-link">
               {getBreadcrumbLabel(crumb.part, crumb.parentPath, querySlug)}
             </Link>
           </li>

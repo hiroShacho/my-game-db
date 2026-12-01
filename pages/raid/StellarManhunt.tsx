@@ -6,11 +6,11 @@ import Image from "next/image";
 // セクションタイトル（装飾強化・アイコン付き・帯色）
 function SectionTitle({ icon, children }: { icon?: string; children: React.ReactNode }) {
   return (
-    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-orange-300/60 to-orange-50 border-l-8 border-orange-500 rounded px-4 py-2 my-5 shadow">
+    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-emerald-400/60 to-emerald-100 border-l-8 border-emerald-500 rounded px-4 py-2 my-5 shadow">
       {icon && (
-        <span className="material-symbols-outlined text-orange-600 text-2xl">{icon}</span>
+        <span className="material-symbols-outlined text-emerald-950 text-2xl">{icon}</span>
       )}
-      <span className="text-2xl font-bold text-orange-900">{children}</span>
+      <span className="text-2xl font-bold text-emerald-900">{children}</span>
     </div>
   );
 }

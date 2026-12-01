@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
             href="https://policies.google.com/technologies/ads?hl=ja"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-600 underline ml-1"
+            className="text-theme-link underline ml-1"
           >
             Googleのポリシーと規約
           </a>
@@ -44,7 +44,7 @@ export default function PrivacyPolicy() {
         <h2 className="text-xl font-semibold mt-6 mb-2">著作権について</h2>
         <p className="mb-4">
           当サイトに掲載している文章・画像・動画等の著作権は各権利所有者に帰属します。問題がある場合は
-          <a href="/contact" className="text-blue-600 underline mx-1">お問い合わせ</a>
+          <a href="/contact" className="text-theme-link underline mx-1">お問い合わせ</a>
           よりご連絡ください。迅速に対応いたします。
         </p>
       </main>

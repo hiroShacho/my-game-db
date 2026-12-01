@@ -25,11 +25,11 @@ function Modal({
       tabIndex={-1}
     >
       <div
-        className="relative bg-white rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]"
+        className="relative bg-white dark:bg-slate-800 rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]"
         onClick={e => e.stopPropagation()}
       >
         <button
-          className="absolute top-2 right-2 text-2xl text-gray-700 hover:text-red-600"
+          className="absolute top-2 right-2 text-2xl text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400"
           onClick={onClose}
           aria-label="閉じる"
           type="button"
@@ -41,8 +41,7 @@ function Modal({
             src={src}
             alt={alt}
             fill
-            className="object-contain"
-            style={{ background: "#fff" }}
+            className="object-contain bg-white dark:bg-slate-900"
             sizes="100vw"
             priority={false}
           />
@@ -71,12 +70,11 @@ function CaptionedImage({
   return (
     <div className="flex flex-col items-center my-4 w-full">
       <div
-        className="relative rounded-lg shadow border-2 border-green-300 overflow-hidden bg-white cursor-pointer"
+        className="relative rounded-lg shadow border-2 border-green-300 dark:border-green-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer"
         style={{
           width: w,
           maxWidth: "98vw",
           aspectRatio: `${w} / ${h}`,
-          background: "#fff",
         }}
         onClick={onClick}
         title="クリックで拡大"
@@ -92,7 +90,7 @@ function CaptionedImage({
           クリックで拡大
         </span>
       </div>
-      <div className="bg-green-50 px-4 py-1 text-xs text-green-800 border-t border-green-200 w-full text-center max-w-xl">
+      <div className="bg-green-50 dark:bg-slate-800 px-4 py-1 text-xs text-green-800 dark:text-green-200 border-t border-green-200 dark:border-green-700 w-full text-center max-w-xl">
         {caption}
       </div>
     </div>
@@ -116,12 +114,11 @@ function RowImages({
       {images.map((img) => (
         <div key={img.src} className="flex flex-col items-center">
           <div
-            className="relative rounded-lg shadow border-2 border-green-200 overflow-hidden bg-white cursor-pointer"
+            className="relative rounded-lg shadow border-2 border-green-200 dark:border-green-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer"
             style={{
               width: w,
               maxWidth: "96vw",
               aspectRatio: `${w} / ${h}`,
-              background: "#fff",
             }}
             onClick={() => onClick && onClick(img.src, img.alt)}
             title="クリックで拡大"
@@ -137,7 +134,7 @@ function RowImages({
               クリックで拡大
             </span>
           </div>
-          <div className="bg-green-50 px-2 py-1 text-xs text-green-800 border-t border-green-200 w-full text-center max-w-xs">
+          <div className="bg-green-50 dark:bg-slate-800 px-2 py-1 text-xs text-green-800 dark:text-green-200 border-t border-green-200 dark:border-green-700 w-full text-center max-w-xs">
             {img.caption}
           </div>
         </div>
@@ -149,11 +146,11 @@ function RowImages({
 // セクションタイトル
 function SectionTitle({ icon, children }: { icon?: string; children: React.ReactNode }) {
   return (
-    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-green-300/60 to-green-50 border-l-8 border-green-500 rounded px-4 py-2 my-5 shadow">
+    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-green-300/60 to-green-50 dark:from-green-950/70 dark:to-slate-900 border-l-8 border-green-500 dark:border-green-400 rounded px-4 py-2 my-5 shadow">
       {icon && (
-        <span className="material-symbols-outlined text-green-600 text-2xl">{icon}</span>
+        <span className="material-symbols-outlined text-green-600 dark:text-green-300 text-2xl">{icon}</span>
       )}
-      <span className="text-2xl font-bold text-green-900">{children}</span>
+      <span className="text-2xl font-bold text-green-900 dark:text-green-100">{children}</span>
     </div>
   );
 }
@@ -179,13 +176,13 @@ export default function LevelUpPage() {
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
       </Head>
       <div className="mx-auto max-w-3xl px-2 sm:px-4 py-6">
-        <h1 className="text-3xl font-extrabold mb-4 text-green-600 flex items-center gap-2">
-          <span className="material-symbols-outlined text-green-500">yard</span>
+        <h1 className="text-3xl font-extrabold mb-4 text-green-600 dark:text-green-300 flex items-center gap-2">
+          <span className="material-symbols-outlined text-green-500 dark:text-green-300">yard</span>
           育成要素のまとめ
         </h1>
 
         <SectionTitle icon="info">始めに</SectionTitle>
-        <div className="mb-6 text-base text-gray-800">
+        <div className="mb-6 text-base text-gray-800 dark:text-gray-200">
           このゲームには様々な育成要素が存在し、時間をかけてそれらを育て上げることから「盆栽ゲー」とも呼ばれている。（盆栽のようにじっくり時間とリソースをやりくりして育成するゲームのこと）<br />
           課金をすればいくらかの育成時間を短縮可能だが、課金だけで誰でもいきなり最強！みたいなことは出来ない。<br />
           特に後述の防具厳選についてはサービス開始時から存在する要素だが、3年経った今でも全ての厳選をほぼ理想と言える状態まで終えたプレイヤーは限りなく0に近い。（というか恐らく存在しない）
@@ -197,7 +194,7 @@ export default function LevelUpPage() {
           onClick={() => openModal("/Newbie/levelup/levelup_CarefullySelected.PNG", "3年続けても終わらない防具厳選の沼は深い...")}
         />
 
-        <div className="mb-6 text-base text-gray-800">
+        <div className="mb-6 text-base text-gray-800 dark:text-gray-200">
           勿論どの育成要素にも終わりはあるので時間をかければいずれ最前線のプレイヤーに追いつくことは理論上可能だが、新要素追加までのスパンがそこまで長くない &amp; 育成後半で要求されるレア度の高いリソースの配布量はあまり多くない。<br />
           そのため、最前線に追いつきたい！という人は相応の課金と時間が必要なことは認識しておこう。
         </div>
@@ -208,7 +205,7 @@ export default function LevelUpPage() {
           onClick={() => openModal("/Newbie/levelup/levelup_ArmorLevel.PNG", "全防具を最大レベルにするだけでも数か月かかる")}
         />
 
-        <div className="mb-6 text-base text-gray-800">
+        <div className="mb-6 text-base text-gray-800 dark:text-gray-200">
           成長要素がある程度進むまでは武器やボリションのガチャに課金してもSNSで見かけるようなぶっ飛んだ火力が出ることは無いので、一部のずっと役に立つ武器以外は課金してまで引かなくて良いという意味ではお財布に優しいかもしれない。<br /><br />
           なお、SNS等で見かける「新武器で火力が○○G出た！」、「新コンテンツを最速クリア！」、「マルチコンテンツをソロで攻略！」みたいなのは長年遊んできた人間の道楽でしかないのであれを基準にしてはいけない。
         </div>
@@ -222,7 +219,7 @@ export default function LevelUpPage() {
           新規プレイヤーはイベントの「いざ！チュートリアルから冒険の旅へ！」で獲得できる防具を装備すればある程度の厳選をスキップしてゲームを始められるので、必ずミッションをこなして防具を受け取るようにしよう！<br />
           最初の内は配布の防具を使い、ある程度防具が集まったら厳選を進めていこう。<br />
           （具体的な厳選の方法や目標設定については
-          <Link href="/newbie/distribution" className="text-green-700 underline">
+          <Link href="/newbie/distribution" className="text-green-700 dark:text-green-300 underline">
             防具厳選について
           </Link>
           の記事で解説）

@@ -6,11 +6,11 @@ import Image from "next/image";
 // セクションタイトル（装飾強化・アイコン付き・帯色）
 function SectionTitle({ icon, children }: { icon?: string; children: React.ReactNode }) {
   return (
-    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-pink-300/60 to-pink-50 border-l-8 border-pink-500 rounded px-4 py-2 my-5 shadow">
+    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-pink-300/60 to-pink-50 dark:from-pink-950/70 dark:to-slate-900 border-l-8 border-pink-500 dark:border-pink-400 rounded px-4 py-2 my-5 shadow">
       {icon && (
-        <span className="material-symbols-outlined text-pink-600 text-2xl">{icon}</span>
+        <span className="material-symbols-outlined text-pink-600 dark:text-pink-300 text-2xl">{icon}</span>
       )}
-      <span className="text-2xl font-bold text-pink-900">{children}</span>
+      <span className="text-2xl font-bold text-pink-900 dark:text-pink-100">{children}</span>
     </div>
   );
 }
@@ -34,7 +34,7 @@ function CaptionedMedia({
       style={{ width: "100%", maxWidth }}
     >
       <div
-        className="rounded-lg shadow border-2 border-pink-300 overflow-hidden bg-black mx-auto"
+        className="rounded-lg shadow border-2 border-pink-300 dark:border-pink-700 overflow-hidden bg-black mx-auto"
         style={{ width: "100%" }}
       >
         {isVideo ? (
@@ -57,7 +57,7 @@ function CaptionedMedia({
             }}
           />
         )}
-        <div className="bg-pink-50 px-2 py-1 text-xs text-pink-800 border-t border-pink-200 w-full text-center">
+        <div className="bg-pink-50 dark:bg-slate-800 px-2 py-1 text-xs text-pink-800 dark:text-pink-200 border-t border-pink-200 dark:border-pink-700 w-full text-center">
           {caption}
         </div>
       </div>
@@ -100,8 +100,8 @@ export default function BrightonsSalvationPage() {
       </Head>
       <div className="mx-auto max-w-3xl px-2 sm:px-4 py-6">
 
-        <h1 className="text-3xl font-extrabold mb-4 text-pink-600 flex items-center gap-2">
-          <span className="material-symbols-outlined text-pink-500">celebration</span>
+        <h1 className="text-3xl font-extrabold mb-4 text-pink-600 dark:text-pink-300 flex items-center gap-2">
+          <span className="material-symbols-outlined text-pink-500 dark:text-pink-300">celebration</span>
           イベント「ミステリー・オールナイト」
         </h1>
 

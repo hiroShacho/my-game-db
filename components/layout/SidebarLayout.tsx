@@ -12,6 +12,12 @@ import Link from "next/link";
 const sidebarNewsItems = [
   {
     text: [
+      "暗めの背景に変更できる「ダークモード」を追加。見づらい表示が無いか確認はしていますが、見落としがあったらSNSやお問い合わせフォームなどで気軽に教えてください。",
+    ],
+    date: "2026/12/1",
+  },
+  {
+    text: [
       "「",
       { label: "アップデート情報まとめ", href: "/event/ver6-5/New_ver_info" },
       "」のページを更新。\n",
@@ -65,30 +71,31 @@ const newbieLinks = [
 // NEWSセクション（モバイル・PC共通表示、黒枠＋タイトル黒背景＋内容白背景）
 function SidebarNewsBlock({ isMobile = false }: { isMobile?: boolean }) {
   return (
-    <div className="mb-4" style={{ border: "2px solid #222", borderRadius: "0.75rem", overflow: "hidden" }}>
-      <div className="font-bold text-gray-100 mb-0 px-3 py-2 rounded-t-lg" style={{ background: "#222" }}>
+    <div className="mb-4 overflow-hidden rounded-xl border-2 border-gray-300 dark:border-slate-500">
+      <div className="bg-gray-900 px-3 py-2 font-bold text-white dark:bg-slate-900 dark:text-gray-100">
         NEWS
       </div>
-      <div className="bg-white px-3 py-2 rounded-b-lg">
+      <div className="rounded-b-lg bg-white px-3 py-2 text-gray-900 dark:bg-slate-800 dark:text-gray-100">
         <ul className="space-y-2 text-sm">
           {sidebarNewsItems.map((item, idx) => (
             <li key={idx} className="flex flex-col">
               <span style={{ whiteSpace: "pre-line" }}>
                 {item.text.map((chunk, i) =>
-                  typeof chunk === "string"
-                    ? chunk
-                    : (
-                      <Link
-                        href={chunk.href}
-                        className="text-blue-700 hover:underline font-semibold"
-                        style={{ margin: "0 2px" }}
-                      >
-                        {chunk.label}
-                      </Link>
-                    )
+                  typeof chunk === "string" ? (
+                    chunk
+                  ) : (
+                    <Link
+                      href={chunk.href}
+                      className="mx-[2px] font-semibold text-blue-700 hover:underline dark:text-blue-300"
+                    >
+                      {chunk.label}
+                    </Link>
+                  )
                 )}
               </span>
-              <span className="text-xs text-gray-500">{item.date}</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">
+                {item.date}
+              </span>
             </li>
           ))}
         </ul>
@@ -100,7 +107,7 @@ function SidebarNewsBlock({ isMobile = false }: { isMobile?: boolean }) {
 function SidebarLinksAndAdBlock({ isMobile = false }: { isMobile?: boolean }) {
   return (
     <div>
-      <div className="text-sm text-gray-600 mb-2 mt-4">幻塔公式SNSリンク</div>
+      <div className="text-sm text-muted mb-2 mt-4">幻塔公式SNSリンク</div>
       <div className={`flex flex-col items-center ${isMobile ? "space-y-2 mb-4" : "space-y-3 mb-6"}`}>
         <a href="https://tof.perfectworld.com/jp/" target="_blank" rel="noopener noreferrer">
           <Image src="/ToF-official-HOME-icon.PNG" alt="公式サイト" width={isMobile ? 200 : 180} height={isMobile ? 200 : 180} />
@@ -112,7 +119,7 @@ function SidebarLinksAndAdBlock({ isMobile = false }: { isMobile?: boolean }) {
           <Image src="/ToF-official-youtube-icon.PNG" alt="公式YouTube" width={isMobile ? 200 : 180} height={isMobile ? 200 : 180} />
         </a>
       </div>
-      <div className="text-sm text-gray-600 mb-2">管理人SNSリンク</div>
+      <div className="text-sm text-muted mb-2">管理人SNSリンク</div>
       <div className="flex flex-col items-center space-y-2">
         <a href="https://x.com/hiro28298793" target="_blank" rel="noopener noreferrer">
           <Image src="/x-icon.png" alt="X (旧Twitter)" width={isMobile ? 200 : 180} height={isMobile ? 200 : 180} />
@@ -121,9 +128,9 @@ function SidebarLinksAndAdBlock({ isMobile = false }: { isMobile?: boolean }) {
           <Image src="/youtube-icon.png" alt="YouTube" width={isMobile ? 200 : 180} height={isMobile ? 200 : 180} />
         </a>
       </div>
-      <div className="text-sm text-gray-600 mt-4">広告スペース</div>
+      <div className="text-sm text-muted mt-4">広告スペース</div>
       <div className="flex flex-col items-center mt-1 mb-2">
-        <div className="text-xs text-gray-700 mb-1">
+        <div className="text-xs text-muted mb-1">
           管理人がPC購入に使ったBTOサイト
         </div>
         <a href="https://px.a8.net/svt/ejp?a8mat=459PZA+3ENBEA+34WQ+5YZ75" rel="nofollow" target="_blank">
@@ -207,6 +214,21 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
     }
   };
 
+  const isActiveNavLink = (href: string) => {
+    const pathname = router.pathname;
+    return href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const getNavLinkClass = (href: string, inactiveClass: string) => {
+    const baseClass = "block rounded border-l-4 px-2 py-1 transition-colors";
+
+    return isActiveNavLink(href)
+      ? `${baseClass} border-blue-500 bg-blue-100 font-semibold text-blue-900 dark:border-blue-300 dark:bg-slate-600 dark:text-blue-100`
+      : `${baseClass} border-transparent ${inactiveClass}`;
+  };
+
   const renderNavLinks = (links: typeof basicNavLinks) => (
     <ul className="space-y-1">
       {links.map(link =>
@@ -214,7 +236,10 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
           <li key={link.href}>
             <a
               href={link.href}
-              className="block text-black hover:text-blue-500 hover:underline transition-colors"
+              className={getNavLinkClass(
+                link.href,
+                "text-content hover:text-blue-500 hover:underline"
+              )}
             >
               {link.label}
             </a>
@@ -223,7 +248,10 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
           <li key={link.href} className="mt-3">
             <a
               href={link.href}
-              className="block font-bold text-red-700 hover:text-red-500 transition-colors"
+              className={getNavLinkClass(
+                link.href,
+                "font-bold text-red-700 hover:text-red-500"
+              )}
             >
               {link.label}
               <span className="ml-1 text-xs text-gray-400 align-top">(CN、ネタバレ注意)</span>
@@ -240,7 +268,10 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
         <li key={link.href}>
           <a
             href={link.href}
-            className="block text-black hover:text-blue-500 hover:underline transition-colors"
+            className={getNavLinkClass(
+              link.href,
+              "text-content hover:text-blue-500 hover:underline"
+            )}
           >
             {link.label}
           </a>
@@ -255,7 +286,10 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
         <li key={link.href}>
           <a
             href={link.href}
-            className="block text-black hover:text-blue-500 hover:text-blue-500 hover:underline transition-colors"
+            className={getNavLinkClass(
+              link.href,
+              "text-content hover:text-blue-500 hover:underline"
+            )}
           >
             {link.label}
           </a>
@@ -270,7 +304,10 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
         <li key={link.href}>
           <a
             href={link.href}
-            className="block text-black hover:text-green-600 hover:underline transition-colors"
+            className={getNavLinkClass(
+              link.href,
+              "text-content hover:text-green-600 hover:underline"
+            )}
           >
             {link.label}
           </a>
@@ -280,7 +317,7 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
   );
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
+    <div className="flex flex-col min-h-screen bg-page text-content">
       <Header
         onSidebarToggle={() => setSidebarOpen(true)}
       />
@@ -294,13 +331,13 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
         />
         <aside
           className={`
-            fixed top-0 left-0 z-[9999] h-full w-64 bg-white shadow-lg transform transition-transform duration-200 ease-in-out
+            fixed top-0 left-0 z-[9999] h-full w-64 bg-white dark:bg-slate-700 border-r border-gray-200 dark:border-slate-500 shadow-lg transform transition-transform duration-200 ease-in-out
             ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
             lg:hidden
             overflow-y-auto
           `}
         >
-          <div className="h-16 flex items-center justify-between px-4 border-b">
+          <div className="h-16 flex items-center justify-between px-4 border-b border-outline">
             <span className="font-bold text-lg">メニュー</span>
             <button onClick={() => setSidebarOpen(false)} aria-label="閉じる">
               ×
@@ -313,7 +350,7 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
               placeholder="サイト内検索"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-2 py-1 border rounded text-sm mb-2"
+              className="w-full px-2 py-1 border border-outline bg-surface text-content rounded text-sm mb-2"
             />
             <button
               onClick={handleSearch}
@@ -385,21 +422,21 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
               {renderSoloMultiLinks()}
             </div>
           </nav>
-          <hr className="border-gray-200 my-2" />
+          <hr className="border-outline my-2" />
           <div className="px-4 pb-8 overflow-y-auto">
             <SidebarLinksAndAdBlock isMobile />
           </div>
         </aside>
       </div>
       <div className="flex flex-1 w-full">
-        <aside className="hidden lg:block lg:w-60 bg-gray-100 border-r pt-16">
+        <aside className="hidden lg:block lg:w-60 bg-gray-100 dark:bg-slate-700 border-r border-gray-300 dark:border-slate-500 pt-16">
           <div className="p-4">
             <input
               type="text"
               placeholder="サイト内検索"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-2 py-1 border rounded text-sm mb-2"
+              className="w-full px-2 py-1 border border-outline bg-surface text-content rounded text-sm mb-2"
             />
             <button
               onClick={handleSearch}
@@ -469,12 +506,12 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
           </nav>
         </aside>
         {/* ここでpt-[56px]でヘッダー高さ分の余白を追加 */}
-        <main className="flex-1 px-2 sm:px-4 md:px-8 py-6 max-w-4xl mx-auto bg-white shadow rounded pt-[60px]">
+        <main className="flex-1 px-2 sm:px-4 md:px-8 py-6 max-w-4xl mx-auto bg-surface text-content shadow rounded pt-[60px]">
           <Breadcrumb />
           {children}
         </main>
         {/* PC表示の右側サイドバー上部にNEWSを追加 */}
-        <aside className="hidden xl:block w-64 bg-gray-50 p-0 border-l pt-16">
+        <aside className="hidden xl:block w-64 bg-gray-50 dark:bg-slate-700 p-0 border-l border-gray-300 dark:border-slate-500 pt-16">
           <div className="px-4 pt-2 pb-3">
             <SidebarNewsBlock />
           </div>

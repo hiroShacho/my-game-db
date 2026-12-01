@@ -12,21 +12,21 @@ const islands = [
     name: "ベルナ島",
     Content: LockhartEverspringIsland,
     activeClass: "bg-pink-500 text-white border-pink-500",
-    idleClass: "bg-pink-200 text-pink-900 border-pink-300 hover:bg-pink-300",
+    idleClass: "bg-pink-200 text-pink-900 border-pink-300 hover:bg-pink-300 dark:bg-pink-950 dark:text-pink-200 dark:border-pink-800 dark:hover:bg-pink-900",
   },
   {
     id: "Everland",
     name: "アエテルナ島",
     Content: LockhartEverland,
     activeClass: "bg-sky-500 text-white border-sky-500",
-    idleClass: "bg-sky-200 text-sky-900 border-sky-300 hover:bg-sky-300",
+    idleClass: "bg-sky-200 text-sky-900 border-sky-300 hover:bg-sky-300 dark:bg-sky-950 dark:text-sky-200 dark:border-sky-800 dark:hover:bg-sky-900",
   },
   {
     id: "Levitah",
     name: "リヴィタ",
     Content: LockhartLevitah,
-    activeClass: "bg-amber-500 text-white border-amber-500",
-    idleClass: "bg-amber-200 text-amber-900 border-amber-300 hover:bg-amber-300",
+    activeClass: "bg-amber-500 text-amber-900 border-amber-500",
+    idleClass: "bg-amber-200 text-amber-900 border-amber-300 hover:bg-amber-300 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-800 dark:hover:bg-amber-900",
   },
 ];
 
@@ -78,7 +78,7 @@ export default function KailoBrightonZoneEXpointPage() {
 
       <div className="mx-auto max-w-3xl px-2 sm:px-4 pb-6">
         {/* 付箋風の切り替え。スクロールしても上部に固定 */}
-        <div className="sticky top-10 z-40 bg-white pt-3 border-b-4 border-pink-300">
+        <div className="sticky top-10 z-40 bg-surface pt-3 border-b-4 border-pink-300 dark:border-pink-800">
           <div className="flex items-end gap-1 px-1">
             {islands.map((island) => {
               const selected = island.id === active.id;

@@ -11,7 +11,7 @@ import StarRating from "@/components/StarRating";
 
 const skillCategories = ["通常攻撃", "回避", "スキル", "連携スキル"];
 const h2Class =
-  "text-base sm:text-lg font-semibold mb-2 border-b-2 border-teal-500 pl-3 relative";
+  "text-base sm:text-lg font-semibold mb-2 border-b-2 border-teal-500 pl-3 relative text-gray-900 dark:text-gray-100";
 const h2Style = { borderLeft: "8px solid #17e6ff" };
 
 export default function WeaponDetail() {
@@ -63,7 +63,7 @@ export default function WeaponDetail() {
     const regex = new RegExp(`(${keyword})`, "gi");
     return text.split(regex).map((part, i) =>
       regex.test(part) ? (
-        <mark key={i} className="bg-yellow-200">
+        <mark key={i} className="bg-yellow-200 dark:bg-yellow-700 dark:text-yellow-100">
           {part}
         </mark>
       ) : (
@@ -82,13 +82,13 @@ export default function WeaponDetail() {
   // 評価ボックスの色をPCと合わせる
   const evalBoxStyles = [
     // アタッカー
-    "bg-red-100 border-red-300",
+    "bg-red-100 dark:bg-red-950 border-red-300 dark:border-red-800",
     // サポーター
-    "bg-green-100 border-green-300",
+    "bg-green-100 dark:bg-green-950 border-green-300 dark:border-green-800",
     // リセマラ
-    "bg-yellow-100 border-yellow-300",
+    "bg-yellow-100 dark:bg-yellow-950 border-yellow-300 dark:border-yellow-800",
     // 探索
-    "bg-blue-100 border-blue-300"
+    "bg-blue-100 dark:bg-blue-950 border-blue-300 dark:border-blue-800"
   ];
 
   return (
@@ -101,7 +101,7 @@ export default function WeaponDetail() {
         />
       </Head>
       <SidebarLayout>
-        <div className="max-w-3xl mx-auto space-y-6 px-2 sm:px-6 py-4">
+        <div className="max-w-3xl mx-auto space-y-6 px-2 sm:px-6 py-4 text-gray-900 dark:text-gray-100">
           {!weapon ? (
             <div className="p-4">武器が見つかりません。</div>
           ) : (
@@ -158,7 +158,7 @@ export default function WeaponDetail() {
                   {/* descriptionを下に配置。max-w, min-w, word-break対策 */}
                   <div className="flex justify-center mt-4 mb-2 w-full">
                     <div
-                      className="bg-white border-2 border-emerald-500/90 shadow-lg rounded-lg px-3 py-2 text-sm text-gray-900 whitespace-pre-line font-semibold w-full max-w-md text-center"
+                      className="bg-white dark:bg-slate-800 border-2 border-emerald-500/90 shadow-lg rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-gray-100 whitespace-pre-line font-semibold w-full max-w-md text-center"
                       style={{
                         minWidth: 0,
                         maxWidth: "340px",
@@ -218,7 +218,7 @@ export default function WeaponDetail() {
                 {/* PC/タブレット用: description右側（max-width/min-width/word-break対策） */}
                 <div className="hidden sm:flex flex-1 min-w-0 items-start">
                   <div
-                    className="bg-white border-2 border-emerald-500/90 shadow-lg rounded-lg px-3 py-2 text-sm text-gray-900 whitespace-pre-line font-semibold w-full"
+                    className="bg-white dark:bg-slate-800 border-2 border-emerald-500/90 shadow-lg rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-gray-100 whitespace-pre-line font-semibold w-full"
                     style={{
                       minWidth: 0,
                       maxWidth: "340px",
@@ -238,7 +238,7 @@ export default function WeaponDetail() {
                   {weapon.tags.map((tag: string) => (
                     <span
                       key={tag}
-                      className="inline-block bg-blue-100 text-blue-800 text-xs sm:text-sm px-2 py-1 rounded"
+                      className="inline-block bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-200 text-xs sm:text-sm px-2 py-1 rounded"
                     >
                       {tag}
                     </span>
@@ -251,20 +251,28 @@ export default function WeaponDetail() {
                   評価点
                 </h2>
                 {(weapon.tags.includes("限定") || weapon.tags.includes("恒常")) && (
-                  <div className="text-xs text-gray-600 mb-1">
-                    {weapon.tags.includes("限定") && "※限定武器の中での評価です"}
-                    {weapon.tags.includes("恒常") && "※恒常武器の中での評価です"}
+                  <div className="mb-2 flex flex-col items-start gap-1 text-xs">
+                    {weapon.tags.includes("限定") && (
+                      <span className="inline-block rounded border border-amber-400 bg-amber-100 px-2 py-1 font-bold text-amber-900">
+                        ※限定武器の中での評価です
+                      </span>
+                    )}
+                    {weapon.tags.includes("恒常") && (
+                      <span className="inline-block rounded border border-amber-400 bg-amber-100 px-2 py-1 font-bold text-amber-900">
+                        ※恒常武器の中での評価です
+                      </span>
+                    )}
                   </div>
                 )}
                 {/* PC表示（総合評価・テーブル） */}
                 <div className="hidden sm:flex justify-center items-center mt-3 mb-4">
-                  <div className="bg-yellow-200 border-4 border-yellow-400 rounded-lg shadow-lg px-8 py-4 flex flex-col items-center">
-                    <span className="text-xl sm:text-2xl font-bold text-yellow-700 mb-2">
+                  <div className="bg-yellow-200 dark:bg-yellow-900 border-4 border-yellow-400 dark:border-yellow-600 rounded-lg shadow-lg px-8 py-4 flex flex-col items-center">
+                    <span className="text-xl sm:text-2xl font-bold text-yellow-700 dark:text-yellow-200 mb-2">
                       総合評価
                     </span>
                     <div className="flex items-center">
                       <StarRating score={weapon.ratingScore ?? 0} />
-                      <span className="ml-3 text-2xl sm:text-3xl font-bold text-yellow-700">
+                      <span className="ml-3 text-2xl sm:text-3xl font-bold text-yellow-700 dark:text-yellow-200">
                         {weapon.ratingScore !== undefined
                           ? weapon.ratingScore
                           : "未登録"}
@@ -273,59 +281,59 @@ export default function WeaponDetail() {
                   </div>
                 </div>
                 <div className="overflow-x-auto w-full hidden sm:block">
-                  <table className="w-full border border-gray-300 text-center bg-white rounded-lg shadow-sm">
+                  <table className="w-full border border-gray-300 dark:border-gray-700 text-center bg-white dark:bg-slate-900 rounded-lg shadow-sm">
                     <thead>
                       <tr>
-                        <th className="border-b border-r border-gray-300 px-2 py-2 bg-red-100 font-semibold">
+                        <th className="border-b border-r border-gray-300 dark:border-gray-700 px-2 py-2 bg-red-100 dark:bg-red-950 font-semibold">
                           アタッカー評価
                         </th>
-                        <th className="border-b border-r border-gray-300 px-2 py-2 bg-green-100 font-semibold">
+                        <th className="border-b border-r border-gray-300 dark:border-gray-700 px-2 py-2 bg-green-100 dark:bg-green-950 font-semibold">
                           サポーター評価
                         </th>
-                        <th className="border-b border-r border-gray-300 px-2 py-2 bg-yellow-100 font-semibold">
+                        <th className="border-b border-r border-gray-300 dark:border-gray-700 px-2 py-2 bg-yellow-100 dark:bg-yellow-950 font-semibold">
                           リセマラ評価
                         </th>
-                        <th className="border-b border-gray-300 px-2 py-2 bg-blue-100 font-semibold">
+                        <th className="border-b border-gray-300 dark:border-gray-700 px-2 py-2 bg-blue-100 dark:bg-blue-950 font-semibold">
                           探索評価
                         </th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td className="px-2 py-4 border-r border-b border-gray-200 align-top">
+                        <td className="px-2 py-4 border-r border-b border-gray-200 dark:border-gray-700 align-top">
                           <div className="flex flex-col items-center justify-center">
                             <StarRating score={weapon.ratingAttacker ?? 0} />
-                            <span className="mt-2 text-lg text-gray-700 font-bold">
+                            <span className="mt-2 text-lg text-gray-700 dark:text-gray-200 font-bold">
                               {weapon.ratingAttacker !== undefined
                                 ? weapon.ratingAttacker
                                 : "-"}
                             </span>
                           </div>
                         </td>
-                        <td className="px-2 py-4 border-r border-b border-gray-200 align-top">
+                        <td className="px-2 py-4 border-r border-b border-gray-200 dark:border-gray-700 align-top">
                           <div className="flex flex-col items-center justify-center">
                             <StarRating score={weapon.ratingSupporter ?? 0} />
-                            <span className="mt-2 text-lg text-gray-700 font-bold">
+                            <span className="mt-2 text-lg text-gray-700 dark:text-gray-200 font-bold">
                               {weapon.ratingSupporter !== undefined
                                 ? weapon.ratingSupporter
                                 : "-"}
                             </span>
                           </div>
                         </td>
-                        <td className="px-2 py-4 border-r border-b border-gray-200 align-top">
+                        <td className="px-2 py-4 border-r border-b border-gray-200 dark:border-gray-700 align-top">
                           <div className="flex flex-col items-center justify-center">
                             <StarRating score={weapon.ratingReroll ?? 0} />
-                            <span className="mt-2 text-lg font-bold text-gray-700">
+                            <span className="mt-2 text-lg font-bold text-gray-700 dark:text-gray-200">
                               {weapon.ratingReroll !== undefined
                                 ? weapon.ratingReroll
                                 : "-"}
                             </span>
                           </div>
                         </td>
-                        <td className="px-2 py-4 border-b border-gray-200 align-top">
+                        <td className="px-2 py-4 border-b border-gray-200 dark:border-gray-700 align-top">
                           <div className="flex flex-col items-center justify-center">
                             <StarRating score={weapon.ratingExplore ?? 0} />
-                            <span className="mt-2 text-lg font-bold text-gray-700">
+                            <span className="mt-2 text-lg font-bold text-gray-700 dark:text-gray-200">
                               {weapon.ratingExplore !== undefined
                                 ? weapon.ratingExplore
                                 : "-"}
@@ -341,7 +349,7 @@ export default function WeaponDetail() {
                   {/* 総合評価（装飾豪華版、キラキラなし、サイズはそのまま） */}
                   <div className="w-full flex justify-center items-center mb-2">
                     <div
-                      className="flex flex-col items-center w-full bg-gradient-to-br from-yellow-100 to-yellow-200 border-2 border-yellow-400 rounded-xl px-4 py-3 shadow-lg relative"
+                      className="flex flex-col items-center w-full bg-gradient-to-br from-yellow-100 to-yellow-200 dark:from-yellow-950 dark:to-yellow-900 border-2 border-yellow-400 dark:border-yellow-600 rounded-xl px-4 py-3 shadow-lg relative"
                       style={{
                         boxShadow:
                           "0 2px 8px 0 rgba(255, 200, 50, 0.15), 0 0 0 4px #ffe06644",
@@ -350,12 +358,12 @@ export default function WeaponDetail() {
                       }}
                     >
                       {/* 総合評価タイトル */}
-                      <span className="text-base font-bold text-yellow-800 mb-1 tracking-wide drop-shadow">
+                      <span className="text-base font-bold text-yellow-800 dark:text-yellow-200 mb-1 tracking-wide drop-shadow">
                         総合評価
                       </span>
                       <div className="flex items-center">
                         <StarRating score={weapon.ratingScore ?? 0} />
-                        <span className="ml-2 text-xl font-bold text-yellow-700 drop-shadow">
+                        <span className="ml-2 text-xl font-bold text-yellow-700 dark:text-yellow-200 drop-shadow">
                           {weapon.ratingScore !== undefined
                             ? weapon.ratingScore
                             : "未登録"}
@@ -365,34 +373,34 @@ export default function WeaponDetail() {
                   </div>
                   {/* 1段目：アタッカー＋サポーター */}
                   <div className="flex w-full gap-2 mb-2">
-                    <div className={`flex-1 flex flex-col items-center p-2 border rounded ${evalBoxStyles[0]}`}>
+                    <div className={`flex-1 flex flex-col items-center p-2 border rounded text-gray-900 dark:text-gray-100 ${evalBoxStyles[0]}`}>
                       <span className="text-xs font-semibold mb-1">アタッカー評価</span>
                       <StarRating score={weapon.ratingAttacker ?? 0} />
-                      <span className="mt-1 text-lg font-bold text-gray-700">
+                      <span className="mt-1 text-lg font-bold">
                         {weapon.ratingAttacker ?? "-"}
                       </span>
                     </div>
-                    <div className={`flex-1 flex flex-col items-center p-2 border rounded ${evalBoxStyles[1]}`}>
+                    <div className={`flex-1 flex flex-col items-center p-2 border rounded text-gray-900 dark:text-gray-100 ${evalBoxStyles[1]}`}>
                       <span className="text-xs font-semibold mb-1">サポーター評価</span>
                       <StarRating score={weapon.ratingSupporter ?? 0} />
-                      <span className="mt-1 text-lg font-bold text-gray-700">
+                      <span className="mt-1 text-lg font-bold">
                         {weapon.ratingSupporter ?? "-"}
                       </span>
                     </div>
                   </div>
                   {/* 2段目：リセマラ＋探索 */}
                   <div className="flex w-full gap-2">
-                    <div className={`flex-1 flex flex-col items-center p-2 border rounded ${evalBoxStyles[2]}`}>
+                    <div className={`flex-1 flex flex-col items-center p-2 border rounded text-gray-900 dark:text-gray-100 ${evalBoxStyles[2]}`}>
                       <span className="text-xs font-semibold mb-1">リセマラ評価</span>
                       <StarRating score={weapon.ratingReroll ?? 0} />
-                      <span className="mt-1 text-lg font-bold text-gray-700">
+                      <span className="mt-1 text-lg font-bold">
                         {weapon.ratingReroll ?? "-"}
                       </span>
                     </div>
-                    <div className={`flex-1 flex flex-col items-center p-2 border rounded ${evalBoxStyles[3]}`}>
+                    <div className={`flex-1 flex flex-col items-center p-2 border rounded text-gray-900 dark:text-gray-100 ${evalBoxStyles[3]}`}>
                       <span className="text-xs font-semibold mb-1">探索評価</span>
                       <StarRating score={weapon.ratingExplore ?? 0} />
-                      <span className="mt-1 text-lg font-bold text-gray-700">
+                      <span className="mt-1 text-lg font-bold">
                         {weapon.ratingExplore ?? "-"}
                       </span>
                     </div>
@@ -402,7 +410,7 @@ export default function WeaponDetail() {
                   {weapon.ratingText ? (
                     <p className="whitespace-pre-wrap">{weapon.ratingText}</p>
                   ) : (
-                    <p className="text-gray-500">※コメントは未登録です。</p>
+                    <p className="text-gray-500 dark:text-gray-400">※コメントは未登録です。</p>
                   )}
                 </div>
               </section>
@@ -410,11 +418,11 @@ export default function WeaponDetail() {
               <section>
                 <h2 className={h2Class} style={h2Style}>運用方法</h2>
                 {weapon.strategy ? (
-                  <p className="text-xs sm:text-sm text-gray-800 mt-1 whitespace-pre-wrap">
+                  <p className="text-xs sm:text-sm text-gray-800 dark:text-gray-200 mt-1 whitespace-pre-wrap">
                     {weapon.strategy}
                   </p>
                 ) : (
-                  <p className="text-xs sm:text-sm text-gray-500 mt-1">※運用方法は未登録です。</p>
+                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">※運用方法は未登録です。</p>
                 )}
               </section>
               <section>
@@ -428,7 +436,7 @@ export default function WeaponDetail() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-xs sm:text-sm text-gray-500 mt-1">
+                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
                     この武器には凸効果が存在しません。
                   </p>
                 )}
@@ -442,8 +450,8 @@ export default function WeaponDetail() {
                       onClick={() => setSelectedTab(category)}
                       className={`px-2 sm:px-3 py-1 rounded border text-xs sm:text-sm ${
                         selectedTab === category
-                          ? "bg-blue-500 text-white"
-                          : "bg-white text-gray-700"
+                          ? "bg-blue-500 text-white border-blue-500"
+                          : "bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600"
                       }`}
                     >
                       {category}
@@ -455,8 +463,10 @@ export default function WeaponDetail() {
                     <div
                       key={skill.id}
                       id={skill.id}
-                      className={`border p-2 sm:p-3 rounded shadow-sm mb-2 scroll-mt-20 ${
-                        highlightId === skill.id ? "bg-yellow-100" : ""
+                      className={`border border-gray-300 dark:border-gray-700 p-2 sm:p-3 rounded shadow-sm mb-2 scroll-mt-20 ${
+                        highlightId === skill.id
+                          ? "bg-yellow-100 dark:bg-yellow-900"
+                          : "bg-white dark:bg-slate-900"
                       }`}
                     >
                       <h3 className="font-bold">
@@ -469,7 +479,7 @@ export default function WeaponDetail() {
                         {skill.tags.map((tag: string) => (
                           <span
                             key={tag}
-                            className="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded"
+                            className="inline-block bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-200 text-xs px-2 py-1 rounded"
                           >
                             {tag}
                           </span>
@@ -478,7 +488,7 @@ export default function WeaponDetail() {
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs sm:text-sm text-gray-500">
+                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                     該当カテゴリのスキルはありません。
                   </p>
                 )}
@@ -493,7 +503,7 @@ export default function WeaponDetail() {
                         .map((matrix) => (
                           <div
                             key={matrix.id}
-                            className="border p-2 sm:p-3 rounded shadow-sm"
+                            className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 p-2 sm:p-3 rounded shadow-sm"
                           >
                             <Link
                               href={`/matrices/${matrix.id}`}
@@ -508,7 +518,7 @@ export default function WeaponDetail() {
                                 {matrix.name}
                               </div>
                             </Link>
-                            <div className="text-xs sm:text-sm text-gray-700 space-y-1">
+                            <div className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 space-y-1">
                               {Array.isArray(matrix.effects) &&
                                 matrix.effects.map((e, i) => (
                                   <div key={i}>
@@ -520,12 +530,12 @@ export default function WeaponDetail() {
                         ))}
                     </div>
                   ) : (
-                    <p className="text-xs sm:text-sm text-gray-500">
+                    <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                       ※該当するボリションは見つかりませんでした。
                     </p>
                   )
                 ) : (
-                  <p className="text-xs sm:text-sm text-gray-500">
+                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                     ※この武器には対応アバター情報がありません。
                   </p>
                 )}
@@ -540,7 +550,7 @@ export default function WeaponDetail() {
                         .map((trait) => (
                           <div
                             key={trait.id}
-                            className="border p-2 sm:p-3 rounded shadow-sm"
+                            className="border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 p-2 sm:p-3 rounded shadow-sm"
                           >
                             <Link
                               href={`/trait/${trait.id}`}
@@ -555,19 +565,19 @@ export default function WeaponDetail() {
                                 {trait.name}
                               </div>
                             </Link>
-                            <div className="text-xs sm:text-sm text-gray-700 whitespace-pre-line font-mono">
+                            <div className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 whitespace-pre-line font-mono">
                               {trait.description}
                             </div>
                           </div>
                         ))}
                     </div>
                   ) : (
-                    <p className="text-xs sm:text-sm text-gray-500">
+                    <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                       ※該当するアバター特性は見つかりませんでした。
                     </p>
                   )
                 ) : (
-                  <p className="text-xs sm:text-sm text-gray-500">
+                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                     ※この武器には対応アバター情報がありません。
                   </p>
                 )}

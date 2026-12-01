@@ -26,11 +26,11 @@ function Modal({
       tabIndex={-1}
     >
       <div
-        className="relative bg-white rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]"
+        className="relative bg-white dark:bg-slate-800 rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]"
         onClick={e => e.stopPropagation()}
       >
         <button
-          className="absolute top-2 right-2 text-2xl text-gray-700 hover:text-red-600"
+          className="absolute top-2 right-2 text-2xl text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400"
           onClick={onClose}
           aria-label="閉じる"
           type="button"
@@ -47,8 +47,7 @@ function Modal({
               src={src}
               alt={alt}
               fill
-              className="object-contain"
-              style={{ background: "#fff" }}
+              className="object-contain bg-white dark:bg-slate-900"
               sizes="100vw"
               priority={false}
             />
@@ -79,12 +78,11 @@ function CaptionedImage({
   return (
     <div className="flex flex-col items-center my-4 w-full">
       <div
-        className="relative rounded-lg shadow border-2 border-blue-300 overflow-hidden bg-white cursor-pointer"
+        className="relative rounded-lg shadow border-2 border-blue-300 dark:border-blue-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer"
         style={{
           width: w,
           maxWidth: "98vw",
           aspectRatio: `${w} / ${h}`,
-          background: "#fff",
         }}
         onClick={onClick}
         title="クリックで拡大"
@@ -104,7 +102,7 @@ function CaptionedImage({
           クリックで拡大
         </span>
       </div>
-      <div className="bg-blue-50 px-4 py-1 text-xs text-blue-800 border-t border-blue-200 w-full text-center max-w-xl">
+      <div className="bg-blue-50 dark:bg-slate-800 px-4 py-1 text-xs text-blue-800 dark:text-blue-200 border-t border-blue-200 dark:border-slate-600 w-full text-center max-w-xl">
         {caption}
       </div>
     </div>
@@ -130,12 +128,11 @@ function RowImages({
         return (
           <div key={img.src} className="flex flex-col items-center">
             <div
-              className="relative rounded-lg shadow border-2 border-blue-200 overflow-hidden bg-white cursor-pointer"
+              className="relative rounded-lg shadow border-2 border-blue-200 dark:border-blue-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer"
               style={{
                 width: w,
                 maxWidth: "96vw",
                 aspectRatio: `${w} / ${h}`,
-                background: "#fff",
               }}
               onClick={() => onClick && onClick(img.src, img.alt)}
               title="クリックで拡大"
@@ -162,7 +159,7 @@ function RowImages({
                 クリックで拡大
               </span>
             </div>
-            <div className="bg-blue-50 px-2 py-1 text-xs text-blue-800 border-t border-blue-200 w-full text-center max-w-xs">
+            <div className="bg-blue-50 dark:bg-slate-800 px-2 py-1 text-xs text-blue-800 dark:text-blue-200 border-t border-blue-200 dark:border-slate-600 w-full text-center max-w-xs">
               {img.caption}
             </div>
           </div>
@@ -175,7 +172,7 @@ function RowImages({
 // 報酬ありマーク
 function RewardBadge() {
   return (
-    <span className="inline-flex items-center px-2 py-0.5 text-xs bg-yellow-200 text-yellow-800 rounded-full ml-2">
+    <span className="inline-flex items-center px-2 py-0.5 text-xs bg-yellow-200 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded-full ml-2">
       報酬あり
     </span>
   );
@@ -184,11 +181,11 @@ function RewardBadge() {
 // セクションタイトル
 function SectionTitle({ icon, children }: { icon?: string; children: React.ReactNode }) {
   return (
-    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-blue-300/60 to-blue-50 border-l-8 border-blue-500 rounded px-4 py-2 my-5 shadow">
+    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-blue-300/60 to-blue-50 dark:from-blue-950/70 dark:to-slate-900 border-l-8 border-blue-500 dark:border-blue-400 rounded px-4 py-2 my-5 shadow">
       {icon && (
-        <span className="material-symbols-outlined text-blue-600 text-2xl">{icon}</span>
+        <span className="material-symbols-outlined text-blue-600 dark:text-blue-300 text-2xl">{icon}</span>
       )}
-      <span className="text-2xl font-bold text-blue-900">{children}</span>
+      <span className="text-2xl font-bold text-blue-900 dark:text-blue-100">{children}</span>
     </div>
   );
 }
@@ -290,35 +287,35 @@ export default function TriviaPage() {
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
       </Head>
       <div className="mx-auto max-w-3xl px-2 sm:px-4 py-6">
-        <h1 className="text-3xl font-extrabold mb-4 text-blue-600 flex items-center gap-2">
-          <span className="material-symbols-outlined text-blue-500">lightbulb</span>
+        <h1 className="text-3xl font-extrabold mb-4 text-blue-600 dark:text-blue-300 flex items-center gap-2">
+          <span className="material-symbols-outlined text-blue-500 dark:text-blue-300">lightbulb</span>
           豆知識・知っておくと得すること
         </h1>
 
         {/* 各レベルで解放されるコンテンツ */}
         <SectionTitle icon="table_chart">各レベルで解放されるコンテンツ</SectionTitle>
-        <div className="mb-4 text-base text-gray-800">
+        <div className="mb-4 text-base text-gray-800 dark:text-gray-200">
           特に育成に関わる報酬があるコンテンツには
-          <span className="inline-flex items-center px-2 py-0.5 text-xs bg-yellow-200 text-yellow-800 rounded-full mx-1">
+          <span className="inline-flex items-center px-2 py-0.5 text-xs bg-yellow-200 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded-full mx-1">
             報酬あり
           </span>
           のマークを付けています。
         </div>
         <div className="overflow-x-auto mb-6">
-          <table className="min-w-full text-sm border border-blue-300 rounded-lg">
+          <table className="min-w-full text-sm border border-blue-300 dark:border-blue-700 rounded-lg">
             <thead>
-              <tr className="bg-blue-100 text-blue-900">
-                <th className="px-4 py-2 border-r border-blue-300">レベル帯</th>
+              <tr className="bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-100">
+                <th className="px-4 py-2 border-r border-blue-300 dark:border-blue-700">レベル帯</th>
                 <th className="px-4 py-2">コンテンツ</th>
               </tr>
             </thead>
             <tbody>
               {contentTable.map(row => (
-                <tr key={row.level} className="border-t border-blue-200">
-                  <td className="px-4 py-2 font-semibold border-r border-blue-100">{row.level}</td>
+                <tr key={row.level} className="border-t border-blue-200 dark:border-slate-600">
+                  <td className="px-4 py-2 font-semibold border-r border-blue-100 dark:border-slate-600">{row.level}</td>
                   <td className="px-4 py-2">
                     {row.contents.length === 0 ? (
-                      <span className="text-gray-400">（なし）</span>
+                      <span className="text-gray-400 dark:text-gray-500">（なし）</span>
                     ) : (
                       <ul>
                         {row.contents.map(content => (
@@ -400,11 +397,11 @@ export default function TriviaPage() {
 
         {/* ■チャットスタンプの開放 */}
         <SectionTitle icon="chat">チャットスタンプの開放</SectionTitle>
-        <div className="mb-4 text-base text-gray-800">
+        <div className="mb-4 text-base text-gray-800 dark:text-gray-200">
           チャットで使えるスタンプはゲーム内通貨を使って購入することで開放できる。<br />
           要求量は多いが無課金でも手に入るので余裕があれば集めていこう！
         </div>
-        <div className="w-full max-w-2xl aspect-video rounded-xl overflow-hidden shadow border border-blue-200 bg-black mb-2 mx-auto">
+        <div className="w-full max-w-2xl aspect-video rounded-xl overflow-hidden shadow border border-blue-200 dark:border-blue-700 bg-black mb-2 mx-auto">
           <iframe
             width="100%"
             height="100%"
@@ -422,13 +419,13 @@ export default function TriviaPage() {
             }}
           />
         </div>
-        <div className="text-xs text-blue-700 text-center mb-6">
+        <div className="text-xs text-blue-700 dark:text-blue-300 text-center mb-6">
           動画解説：チャットスタンプの開放方法（クリックで再生）
         </div>
 
         {/* ■フリーズ回避を覚えておこう！ */}
         <SectionTitle icon="snowing">フリーズ回避を覚えておこう！</SectionTitle>
-        <div className="mb-4 text-base text-gray-800">
+        <div className="mb-4 text-base text-gray-800 dark:text-gray-200">
           このゲームはマップによってはロードの負荷が重かったりしてNPCが表示されなかったりすることがある。<br />
           そんな時は設定の「フリーズ回避」をすることでマップの読み込み状況をリセットできる。<br />
           特にマップが重いキルオだとNPCが床に埋まっていることが多いので、探索やクエストで目標のNPCが見当たらない時は一度フリーズ回避を試すようにしよう。
@@ -455,7 +452,7 @@ export default function TriviaPage() {
 
         {/* ■乗り物のレベルを上げて煙水晶を稼ごう！ */}
         <SectionTitle icon="directions_car">乗り物のレベルを上げて煙水晶を稼ごう！</SectionTitle>
-        <div className="mb-4 text-base text-gray-800">
+        <div className="mb-4 text-base text-gray-800 dark:text-gray-200">
           乗り物は整備でアイテムを消費してレベルを上げることが可能。<br />
           特に性能が変化したりはしないが、レベルを5上げるごとに煙水晶が貰える。<br />
           レベル5～20までは20煙水晶ずつ、25～40までは30煙水晶ずつ、45からは40煙水晶ずつに固定となる。<br />
@@ -499,7 +496,7 @@ export default function TriviaPage() {
         />
 
         <SectionTitle icon="key">暗号BOXの鍵はヴェラで使おう！</SectionTitle>
-        <div className="mb-4 text-base text-gray-800">
+        <div className="mb-4 text-base text-gray-800 dark:text-gray-200">
           暗号BOXを開けるための鍵は時空ごとに種類が分かれているが、アーシャとヴェラだけは共通のモノになっている。<br />
           アーシャに比べてヴェラの暗号BOXからはミランが出てくるため、アーシャでは鍵を使わずにヴェラで箱を開けるようにしよう！
         </div>
@@ -565,7 +562,7 @@ export default function TriviaPage() {
 
         {/* ■ミラポリスのカーレースではFPSを下げると有利？ */}
         <SectionTitle icon="sports_motorsports">ミラポリスのカーレースではFPSを下げると有利？</SectionTitle>
-        <div className="mb-4 text-base text-gray-800">
+        <div className="mb-4 text-base text-gray-800 dark:text-gray-200">
           ミラポリスではミランを使って購入したレーシングカーを使ってレースゲームが遊べる。<br />
           このレーシングカーが曲者で、FPSを最大の120で遊んでいるとカーブを曲がるのが非常に難しい。<br />
           そこでFPS下げていくと何故か車の旋回能力が向上して取り回しが良くなる。<br />
@@ -580,7 +577,7 @@ export default function TriviaPage() {
 
         {/* ■秩序無きアビスの第3層（第3都市）への行き方 */}
         <SectionTitle icon="layers">秩序無きアビスの第3層（第3都市）への行き方</SectionTitle>
-        <div className="mb-4 text-base text-gray-800">
+        <div className="mb-4 text-base text-gray-800 dark:text-gray-200">
           秩序無きアビスの第3層へはワールドボスのアブサント・ヘラを討伐することで入ることが出来る。<br />
           ヘラを倒すと足場が抜けてそのまま落ちていくと第3層に着く。<br />
           ヘラ自体はワールドレベルが低ければ特に苦戦することなく倒せるが、第3層にあるワールドボスの箱を誰かが目視で確認しないとヘラが湧かないという特殊な仕様が存在する。<br />

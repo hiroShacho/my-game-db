@@ -31,18 +31,17 @@ const raidframeMinHeightPx = 150;
 const weaponsframeMinHeightPx = 150;
 
 const GANTT_EVENTS: GanttEvent[] = [
-  { label: "夜願のファントム", color: "#8eceed", labelColor: "#8ee2f8", labelFontColor: "#200", start: 24, end: 30, },
-  { label: "【復刻】コスチュームセット・感謝祭", color: "#8eceed", labelColor: "#8ee2f8", labelFontColor: "#200", start: 24, end: 30, },
-  { label: "【復刻】コスチュームセット・クリスマス(12/15～1/5開催)", color: "#8eceed", labelColor: "#8ee2f8", labelFontColor: "#200", start: 1, end: 30, },
-  { label: "【復刻】プレミアムガチャ(12/15～1/5開催)", color: "#8eceed", labelColor: "#8ee2f8", labelFontColor: "#200", start: 1, end: 30, },
-  { label: "プレアバ：ペインター", color: "#4fed2f", labelColor: "#e3a3f8", labelFontColor: "#200", start: 24, end: 30, },
-  { label: "復刻プレアバ：炎", color: "#4fed2f", labelColor: "#e3a3f8", labelFontColor: "#200", start: 24, end: 30, },
-
+  { label: "夜願のファントム", color: "#8eceed", labelColor: "#8ee2f8", labelFontColor: "#200", start: 1, end: 31, },
+  { label: "【復刻】コスチュームセット・感謝祭", color: "#8eceed", labelColor: "#8ee2f8", labelFontColor: "#200", start: 1, end: 15, },
+  { label: "【復刻】コスチュームセット・クリスマス", color: "#8eceed", labelColor: "#8ee2f8", labelFontColor: "#200", start: 15, end: 31, },
+  { label: "【復刻】プレミアムガチャ", color: "#8eceed", labelColor: "#8ee2f8", labelFontColor: "#200", start: 15, end: 31, },
+  { label: "プレアバ：ペインター", color: "#4fed2f", labelColor: "#e3a3f8", labelFontColor: "#200", start: 1, end: 31, },
+  { label: "復刻プレアバ：炎", color: "#4fed2f", labelColor: "#e3a3f8", labelFontColor: "#200", start: 1, end: 31, },
 ];
 
-const GANTT_MONTH = 11;
+const GANTT_MONTH = 12;
 const GANTT_YEAR = 2026;
-const GANTT_DAYS = 30;
+const GANTT_DAYS = 31;
 
 const eventImages: (string | null)[] = [
   "/ver_event/Event_pre_img.png",
@@ -114,7 +113,7 @@ export default function Home() {
       <div className="w-full max-w-full min-h-screen space-y-6 px-2 sm:px-6 py-4 overflow-x-hidden">
         {/* サイト紹介 */}
         <section>
-          <p className="text-sm sm:text-base text-gray-600">
+          <p className="text-sm sm:text-base text-muted">
             本サイトは、幻塔の最新コンテンツ・各種武器等を確認できる非公式の攻略サイトです。
             各種コンテンツの情報は徐々に更新していきます。
           </p>
@@ -128,12 +127,12 @@ export default function Home() {
                 今週の討伐作戦
               </div>
               <div
-                className="bg-white rounded-b-lg px-3 py-3 border-2 border-black flex flex-col items-center justify-center"
+                className="bg-surface text-content rounded-b-lg px-3 py-3 border-2 border-outline flex flex-col items-center justify-center"
                 style={{ minHeight: `${raidframeMinHeightPx}px` }}
               >
                 {weeklyRaid ? (
                   <Link href={weeklyRaid.href} key={weeklyRaid.key}>
-                    <div className={`rounded-xl shadow hover:scale-105 transition border-2 ${weeklyRaid.borderColor} cursor-pointer flex flex-col items-center bg-white`} style={{ width: 150 }}>
+                    <div className={`rounded-xl shadow hover:scale-105 transition border-2 ${weeklyRaid.borderColor} cursor-pointer flex flex-col items-center bg-surface text-content`} style={{ width: 150 }}>
                       <Image
                         src={weeklyRaid.img.startsWith("/") ? weeklyRaid.img : `/raid/${weeklyRaid.key}.PNG`}
                         alt={weeklyRaid.title}
@@ -145,7 +144,7 @@ export default function Home() {
                     </div>
                   </Link>
                 ) : (
-                  <div className="text-gray-500 py-4">現在表示する週討伐はありません。</div>
+                  <div className="text-muted py-4">現在表示する週討伐はありません。</div>
                 )}
               </div>
             </div>
@@ -155,7 +154,7 @@ export default function Home() {
                 ピックアップ中の武器
               </div>
               <div
-                className="bg-white rounded-b-lg px-3 py-3 border-2 border-black flex flex-row flex-wrap items-start justify-start"
+                className="bg-surface text-content rounded-b-lg px-3 py-3 border-2 border-outline flex flex-row flex-wrap items-start justify-start"
                 style={{ minHeight: `${weaponsframeMinHeightPx}px` }}
               >
                 {pickupWeapons.length > 0 ? (
@@ -167,10 +166,10 @@ export default function Home() {
                           alt={w.name}
                           width={48}
                           height={48}
-                          className="object-contain rounded shadow border border-gray-300 bg-white"
+                          className="object-contain rounded shadow border border-outline bg-surface"
                         />
                         <span
-                          className="text-xs mt-1 text-black text-center leading-tight"
+                          className="text-xs mt-1 text-content text-center leading-tight"
                           style={{ width: "48px", wordBreak: "break-all" }}
                           dangerouslySetInnerHTML={{ __html: formatWeaponName(w.name, 5) }}
                         />
@@ -178,7 +177,7 @@ export default function Home() {
                     </Link>
                   ))
                 ) : (
-                  <div className="text-gray-500 py-4">現在ピックアップ中の武器はありません。</div>
+                  <div className="text-muted py-4">現在ピックアップ中の武器はありません。</div>
                 )}
               </div>
             </div>
@@ -305,13 +304,13 @@ export default function Home() {
             </Link>
 
 
-            <div className="sm:col-span-2">
+            <div className="w-full sm:col-span-2">
               <GiftCodeList codes={GIFT_CODES} />
             </div>
           </div>
           <div className="mt-8 space-y-6">
             <div>
-              <h3 className="text-md sm:text-lg font-semibold mb-2">2026年11月 衣装・プレアバ ガチャスケジュール</h3>
+              <h3 className="text-md sm:text-lg font-semibold mb-2">2026年12月 衣装・プレアバ ガチャスケジュール</h3>
               <GanttCalendar
                 events={GANTT_EVENTS}
                 images={eventImages}

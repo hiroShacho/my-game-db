@@ -20,7 +20,7 @@ export default function Contact() {
             href="https://docs.google.com/forms/d/e/1FAIpQLScb84YXDnMTlmrwbTdWqlPG-_tFMzvUFWmCk0n_BtYILTXRPw/viewform?usp=header"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-600 underline ml-1"
+            className="text-theme-link underline ml-1"
           >
             Googleフォームはこちら
           </a>

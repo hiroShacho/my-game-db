@@ -25,11 +25,11 @@ function Modal({
       tabIndex={-1}
     >
       <div
-        className="relative bg-white rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]"
+        className="relative bg-white dark:bg-slate-800 rounded-lg p-2 shadow-lg flex flex-col items-center justify-center max-w-[98vw] max-h-[98vh]"
         onClick={e => e.stopPropagation()}
       >
         <button
-          className="absolute top-2 right-2 text-2xl text-gray-700 hover:text-red-600"
+          className="absolute top-2 right-2 text-2xl text-gray-700 dark:text-gray-200 hover:text-red-600 dark:hover:text-red-400"
           onClick={onClose}
           aria-label="閉じる"
           type="button"
@@ -41,8 +41,7 @@ function Modal({
             src={src}
             alt={alt}
             fill
-            className="object-contain"
-            style={{ background: "#fff" }}
+            className="object-contain bg-white dark:bg-slate-900"
             sizes="100vw"
             priority={false}
           />
@@ -71,12 +70,11 @@ function CaptionedImage({
   return (
     <div className="flex flex-col items-center my-4 w-full">
       <div
-        className="relative rounded-lg shadow border-2 border-yellow-300 overflow-hidden bg-white cursor-pointer"
+        className="relative rounded-lg shadow border-2 border-yellow-300 dark:border-yellow-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer"
         style={{
           width: w,
           maxWidth: "98vw",
           aspectRatio: `${w} / ${h}`,
-          background: "#fff",
         }}
         onClick={onClick}
         title="クリックで拡大"
@@ -92,7 +90,7 @@ function CaptionedImage({
           クリックで拡大
         </span>
       </div>
-      <div className="bg-yellow-50 px-4 py-1 text-xs text-yellow-800 border-t border-yellow-200 w-full text-center max-w-xl">
+      <div className="bg-yellow-50 dark:bg-slate-800 px-4 py-1 text-xs text-yellow-800 dark:text-yellow-200 border-t border-yellow-200 dark:border-yellow-700 w-full text-center max-w-xl">
         {caption}
       </div>
     </div>
@@ -116,12 +114,11 @@ function RowImages({
       {images.map((img) => (
         <div key={img.src} className="flex flex-col items-center">
           <div
-            className="relative rounded-lg shadow border-2 border-yellow-200 overflow-hidden bg-white cursor-pointer"
+            className="relative rounded-lg shadow border-2 border-yellow-200 dark:border-yellow-700 overflow-hidden bg-white dark:bg-slate-800 cursor-pointer"
             style={{
               width: w,
               maxWidth: "96vw",
               aspectRatio: `${w} / ${h}`,
-              background: "#fff",
             }}
             onClick={() => onClick && onClick(img.src, img.alt)}
             title="クリックで拡大"
@@ -137,7 +134,7 @@ function RowImages({
               クリックで拡大
             </span>
           </div>
-          <div className="bg-yellow-50 px-2 py-1 text-xs text-yellow-800 border-t border-yellow-200 w-full text-center max-w-xs">
+          <div className="bg-yellow-50 dark:bg-slate-800 px-2 py-1 text-xs text-yellow-800 dark:text-yellow-200 border-t border-yellow-200 dark:border-yellow-700 w-full text-center max-w-xs">
             {img.caption}
           </div>
         </div>
@@ -149,11 +146,11 @@ function RowImages({
 // セクションタイトル
 function SectionTitle({ icon, children }: { icon?: string; children: React.ReactNode }) {
   return (
-    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-yellow-300/60 to-yellow-50 border-l-8 border-yellow-500 rounded px-4 py-2 my-5 shadow">
+    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-yellow-300/60 to-yellow-50 dark:from-yellow-950/70 dark:to-slate-900 border-l-8 border-yellow-500 dark:border-yellow-400 rounded px-4 py-2 my-5 shadow">
       {icon && (
-        <span className="material-symbols-outlined text-yellow-600 text-2xl">{icon}</span>
+        <span className="material-symbols-outlined text-yellow-600 dark:text-yellow-300 text-2xl">{icon}</span>
       )}
-      <span className="text-2xl font-bold text-yellow-900">{children}</span>
+      <span className="text-2xl font-bold text-yellow-900 dark:text-yellow-100">{children}</span>
     </div>
   );
 }
@@ -161,9 +158,9 @@ function SectionTitle({ icon, children }: { icon?: string; children: React.React
 // 重要マーク付きタイトル
 function ImportantTitle({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-red-200/70 to-yellow-100 border-l-8 border-red-600 rounded px-4 py-2 my-5 shadow">
-      <span className="material-symbols-outlined text-red-600 text-2xl">priority_high</span>
-      <span className="text-2xl font-bold text-red-700">{children}</span>
+    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-red-200/70 to-yellow-100 dark:from-red-950/70 dark:to-yellow-950/40 border-l-8 border-red-600 dark:border-red-400 rounded px-4 py-2 my-5 shadow">
+      <span className="material-symbols-outlined text-red-600 dark:text-red-300 text-2xl">priority_high</span>
+      <span className="text-2xl font-bold text-red-700 dark:text-red-200">{children}</span>
     </div>
   );
 }
@@ -189,8 +186,8 @@ export default function BeginningPage() {
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
       </Head>
       <div className="mx-auto max-w-3xl px-2 sm:px-4 py-6">
-        <h1 className="text-3xl font-extrabold mb-4 text-yellow-600 flex items-center gap-2">
-          <span className="material-symbols-outlined text-yellow-500">info</span>
+        <h1 className="text-3xl font-extrabold mb-4 text-yellow-600 dark:text-yellow-300 flex items-center gap-2">
+          <span className="material-symbols-outlined text-yellow-500 dark:text-yellow-300">info</span>
           幻塔ってどんなゲーム？
         </h1>
 
@@ -222,9 +219,9 @@ export default function BeginningPage() {
         </div>
 
         {/* 重要！サーバーの選び方 */}
-        <div className="w-full flex items-center gap-2 bg-gradient-to-r from-red-400/70 to-yellow-100 border-l-8 border-red-700 rounded px-4 py-3 my-5 shadow">
-          <span className="material-symbols-outlined text-red-700 text-2xl">priority_high</span>
-          <span className="text-2xl font-bold text-red-700">サーバーの選び方（重要！）</span>
+        <div className="w-full flex items-center gap-2 bg-gradient-to-r from-red-400/70 to-yellow-100 dark:from-red-950/70 dark:to-yellow-950/40 border-l-8 border-red-700 dark:border-red-400 rounded px-4 py-3 my-5 shadow">
+          <span className="material-symbols-outlined text-red-700 dark:text-red-300 text-2xl">priority_high</span>
+          <span className="text-2xl font-bold text-red-700 dark:text-red-200">サーバーの選び方（重要！）</span>
         </div>
         <div className="mb-4">
           サーバーはリージョン（地域）で分かれていて、基本的には自分の住んでいる地域にキャラクターを作成するのが良いです。<br />
@@ -269,7 +266,7 @@ export default function BeginningPage() {
 
         <div className="mb-4">
           ここから下は一部の該当者向けの内容なので、新規でゲームが起動しないなどの問題が無ければ
-          <Link href="/newbie/tutorial" className="text-blue-600 underline ml-1">
+          <Link href="/newbie/tutorial" className="text-blue-600 dark:text-blue-400 underline ml-1">
             「ゲーム序盤の進め方」
           </Link>
           辺りの記事に進むのをおススメします。
@@ -296,7 +293,7 @@ export default function BeginningPage() {
           一部の端末で幻塔を起動できない不具合があることが報告されています。<br />
           一度は修正完了の告知が入ったものの、たまに起動できない人がいるようなので当時の対処法をここに記載しておきます。
         </div>
-        <div className="mb-4 px-4 py-2 bg-yellow-50 border-l-4 border-yellow-400 rounded-lg">
+        <div className="mb-4 px-4 py-2 bg-yellow-50 dark:bg-yellow-950/40 border-l-4 border-yellow-400 dark:border-yellow-500 rounded-lg">
           <ol className="list-decimal ml-6 text-base">
             <li>アプリをアンインストール</li>
             <li>設定で一般→言語と地域→優先する言語に英語を追加</li>

@@ -107,7 +107,7 @@ export default function Ver535TestServer() {
             <button
               type="button"
               onClick={() => setShowDetail((v) => !v)}
-              className="font-semibold text-base sm:text-lg px-4 py-2 bg-blue-100 hover:bg-blue-200 rounded transition"
+              className="font-semibold text-base sm:text-lg px-4 py-2 bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-100 hover:bg-blue-200 dark:hover:bg-blue-900 rounded transition"
               aria-expanded={showDetail}
             >
               {showDetail
@@ -154,7 +154,7 @@ export default function Ver535TestServer() {
                   応募フォームに書いてある情報によると、テストの開始は11月11日(水)からとなっています。
                 </p>
 
-                <div className="mb-4 text-red-800 font-bold">
+                <div className="mb-4 text-red-800 dark:text-red-300 font-bold">
                   ※注意
                   <br />
                   過去のテストと同じなら参加できるのはPCのみとなっています。
@@ -183,7 +183,7 @@ export default function Ver535TestServer() {
                 </span>
                 <Link
                   href="/event/ver6-4/NewChara"
-                  className="text-blue-700 hover:underline font-semibold text-sm"
+                  className="text-blue-700 dark:text-blue-300 hover:underline font-semibold text-sm"
                 >
                   キャラ詳細ページはこちら
                 </Link>
@@ -282,9 +282,6 @@ export default function Ver535TestServer() {
                   { src: "/ver_event/New_Event_6_9.mp4", alt: "ワルボ5分" },
                 ]}
               />
-
-
-
             </div>
           </section>
         )}

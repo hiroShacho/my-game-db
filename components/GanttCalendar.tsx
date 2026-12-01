@@ -46,6 +46,9 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
     const todayCol = today ? days.indexOf(today) : -1;
     const gridTemplate = `minmax(40px, 80px) repeat(${daysInMonth}, minmax(16px, 1fr))`;
     const todayBgColor = "#fb923c";
+    const textColor = "var(--text-color)";
+    const borderColor = "var(--border-color)";
+    const surfaceColor = "var(--surface-bg)";
 
     return (
       <div
@@ -61,10 +64,10 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
             minWidth: 0,
             width: "fit-content",
             margin: "0 auto",
-            background: "#fff",
+            background: surfaceColor,
             borderRadius: 8,
             boxShadow: "0 1px 6px #0002",
-            border: "1px solid #e5e7eb",
+            border: `1px solid ${borderColor}`,
           }}
         >
           {/* 月タイトル */}
@@ -93,9 +96,9 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
                 key={day}
                 style={{
                   fontSize: 10,
-                  color: "#374151",
+                  color: textColor,
                   textAlign: "center",
-                  borderBottom: "1px solid #e5e7eb",
+                  borderBottom: `1px solid ${borderColor}`,
                   padding: "1px 0",
                   background: today === day ? todayBgColor : undefined,
                   fontWeight: today === day ? "bold" : undefined,
@@ -118,7 +121,7 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
             {days.map((day) => {
               const date = new Date(year, month - 1, day);
               const wd = getWeekdayStr(date);
-              let baseColor = "#374151";
+              let baseColor = textColor;
               if (wd === "日") baseColor = "#ef4444";
               if (wd === "土") baseColor = "#3b82f6";
               return (
@@ -127,7 +130,7 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
                   style={{
                     fontSize: 8,
                     textAlign: "center",
-                    borderBottom: "1px solid #e5e7eb",
+                    borderBottom: `1px solid ${borderColor}`,
                     paddingBottom: 1,
                     color: baseColor,
                     background: today === day ? todayBgColor : undefined,
@@ -164,7 +167,7 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
                   minHeight: 36,
                   height: 36,
                   overflow: "hidden",
-                  borderRight: "1px solid #e5e7eb",
+                  borderRight: `1px solid ${borderColor}`,
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "center",
@@ -193,9 +196,9 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
                 <div
                   key={day}
                   style={{
-                    borderBottom: "1px solid #e5e7eb",
+                    borderBottom: `1px solid ${borderColor}`,
                     borderRight:
-                      colIdx === daysInMonth - 1 ? undefined : "1px solid #e5e7eb",
+                      colIdx === daysInMonth - 1 ? undefined : `1px solid ${borderColor}`,
                     minHeight: 36,
                     background: colIdx === todayCol ? "#ffe5cb" : undefined,
                     transition: "background 0.2s",
@@ -220,7 +223,7 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
               >
                 <span
                   style={{
-                    color: ev.labelFontColor ?? "#333",
+                    color: ev.labelFontColor ?? textColor,
                     background: "rgba(255,255,255,0.9)",
                     fontWeight: 600,
                     fontSize: 10,
@@ -306,7 +309,7 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
 
     return (
       <div className="overflow-x-auto w-full">
-        <div className="min-w-[560px] max-w-full mx-auto bg-white rounded shadow border">
+        <div className="min-w-[560px] max-w-full mx-auto bg-surface text-content rounded shadow border border-outline">
           {/* 月タイトル */}
           <div
             className="w-full"
@@ -332,7 +335,7 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
               <div
                 key={day}
                 className={
-                  "text-xs sm:text-sm text-gray-700 text-center border-b border-gray-200 py-1" +
+                  "text-xs sm:text-sm text-content text-center border-b border-outline py-1" +
                   (today === day
                     ? " bg-orange-400 font-bold ring-2 ring-orange-200"
                     : "")
@@ -358,12 +361,12 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
                 <div
                   key={day}
                   className={
-                    "text-[10px] sm:text-xs text-center border-b border-gray-200 pb-1 " +
+                    "text-[10px] sm:text-xs text-center border-b border-outline pb-1 " +
                     (wd === "日"
                       ? "text-red-500"
                       : wd === "土"
                       ? "text-blue-500"
-                      : "") +
+                      : "text-content") +
                     (today === day
                       ? " bg-orange-400 font-bold ring-1 ring-orange-200"
                       : "")
@@ -387,7 +390,7 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
             >
               {/* 画像部分（ラベルセル） */}
               <div
-                className="flex flex-col justify-center items-center border-r border-gray-200 bg-white"
+                className="flex flex-col justify-center items-center border-r border-outline"
                 style={{
                   background: ev.labelColor,
                   borderTopLeftRadius: idx === 0 ? 8 : 0,
@@ -422,7 +425,7 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
                 <div
                   key={day}
                   className={
-                    "border-b border-gray-200 border-r last:border-r-0" +
+                    "border-b border-outline border-r last:border-r-0" +
                     (colIdx === todayCol
                       ? " bg-orange-200"
                       : "")
@@ -443,7 +446,7 @@ export const GanttCalendar: React.FC<GanttCalendarProps> = (props) => {
               >
                 <span
                   style={{
-                    color: ev.labelFontColor ?? "#333",
+                    color: ev.labelFontColor ?? "var(--text-color)",
                     background: "rgba(255,255,255,0.9)",
                     fontWeight: 600,
                     fontSize: 14,

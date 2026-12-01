@@ -7,11 +7,11 @@ import { AdSenseContentUnit } from "@/components/AdSenseContentUnit";
 // セクションタイトル
 function SectionTitle({ icon, children }: { icon?: string; children: React.ReactNode }) {
   return (
-    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-sky-400/60 to-cyan-100 border-l-8 border-sky-500 rounded px-4 py-2 my-5 shadow">
+    <div className="w-full flex items-center gap-2 bg-gradient-to-r from-emerald-400/60 to-emerald-100 border-l-8 border-emerald-500 rounded px-4 py-2 my-5 shadow">
       {icon && (
-        <span className="material-symbols-outlined text-sky-600 text-2xl">{icon}</span>
+        <span className="material-symbols-outlined text-emerald-950 text-2xl">{icon}</span>
       )}
-      <span className="text-2xl font-bold text-sky-900">{children}</span>
+      <span className="text-2xl font-bold text-emerald-900">{children}</span>
     </div>
   );
 }

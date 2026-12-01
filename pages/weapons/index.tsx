@@ -78,9 +78,9 @@ function SimpleWeaponTable() {
 
   return (
     <div className="mb-8">
-      <div className="border-2 border-blue-400 bg-blue-50 rounded-xl p-4 shadow-md">
-        <div className="text-lg font-bold mb-4 text-blue-700 text-center">簡易表示</div>
-        <div className="space-y-2"> {/* ← ここを space-y-2 に変更して隙間を小さく */}
+      <div className="border-2 border-blue-400 dark:border-blue-700 bg-blue-50 dark:bg-slate-900 rounded-xl p-4 shadow-md">
+        <div className="text-lg font-bold mb-4 text-blue-700 dark:text-blue-300 text-center">簡易表示</div>
+        <div className="space-y-2">
           {tableGroups.map((group) => {
             // 8個ずつ分割
             const rows: Array<typeof weapons[0][]> = [];
@@ -92,18 +92,18 @@ function SimpleWeaponTable() {
             const versionParts = extractVersionParts(group.label);
 
             return (
-              <div key={group.label} className="mb-2"> {/* ← 各バージョン間の余白を小さく */}
+              <div key={group.label} className="mb-2">
                 {rows.map((row, idx) => (
-                  <div className="flex items-center mb-0.5" key={idx}> {/* ← 各行の余白も小さく */}
+                  <div className="flex items-center mb-0.5" key={idx}>
                     {/* 最初の行の左端に枠付きバージョン表記 */}
                     {idx === 0 ? (
                       <div className="flex flex-col items-center justify-center mr-2">
                         <div
-                          className="border border-gray-400 rounded-lg px-2 py-1 bg-white text-center min-w-[80px] max-w-[120px] shadow"
+                          className="border border-gray-400 dark:border-gray-600 rounded-lg px-2 py-1 bg-white dark:bg-slate-800 text-center min-w-[80px] max-w-[120px] shadow"
                           style={{ boxSizing: "border-box" }}
                         >
-                          <span className="block text-xs font-bold text-blue-800">{versionParts.ver}</span>
-                          <span className="block text-[0.8rem] text-gray-600">{versionParts.arc}</span>
+                          <span className="block text-xs font-bold text-blue-800 dark:text-blue-300">{versionParts.ver}</span>
+                          <span className="block text-[0.8rem] text-gray-600 dark:text-gray-300">{versionParts.arc}</span>
                         </div>
                       </div>
                     ) : (
@@ -117,7 +117,7 @@ function SimpleWeaponTable() {
                           alt={weapon.name}
                           width={IMAGE_SIZE}
                           height={IMAGE_SIZE}
-                          className="rounded border border-gray-200 bg-white"
+                          className="rounded border border-gray-200 dark:border-gray-600 bg-white dark:bg-slate-800"
                           style={{ display: "block", margin: 0, padding: 0 }}
                         />
                       </Link>
@@ -254,7 +254,7 @@ export default function WeaponsPage() {
       <div key={label}>
         <button
           type="button"
-          className="w-full flex justify-between items-center bg-gray-100 border-b border-gray-300 py-2 px-3 font-bold text-xs text-gray-700 hover:bg-blue-100 transition"
+          className="w-full flex justify-between items-center bg-blue-100 dark:bg-slate-700 border-2 border-blue-400 dark:border-blue-500 rounded-lg py-2 px-3 font-bold text-xs text-blue-900 dark:text-gray-100 shadow-sm hover:bg-blue-200 dark:hover:bg-slate-600 transition"
           onClick={() => togglePeriod(label)}
           aria-expanded={openPeriods[label]}
         >
@@ -271,73 +271,73 @@ export default function WeaponsPage() {
   }
 
   return (
-   <>
-    <Head>
-      <title>【幻塔攻略】武器性能一覧 | 幻塔攻略データベース</title>
-      <meta name="description" content="幻塔（Tower of Fantasy）の武器データ・性能を紹介。" />
-    </Head>
+    <>
+      <Head>
+        <title>【幻塔攻略】武器性能一覧 | 幻塔攻略データベース</title>
+        <meta name="description" content="幻塔（Tower of Fantasy）の武器データ・性能を紹介。" />
+      </Head>
 
-    <div className="mx-auto max-w-md px-4">
-      <h1 className="text-xl font-bold mb-4">武器一覧</h1>
+      <div className="mx-auto max-w-md px-4">
+        <h1 className="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">武器一覧</h1>
 
-      {/* 簡易表示（追加部分） */}
-      <SimpleWeaponTable />
+        {/* 簡易表示（追加部分） */}
+        <SimpleWeaponTable />
 
-      {/* 並び替えタブ */}
-      <div className="mb-4 flex space-x-2">
-        {SORT_TABS.map((tab) => (
-          <button
-            key={tab.key}
-            className={`px-3 py-1 rounded-t ${
-              sortKey === tab.key
-                ? "bg-blue-500 text-white font-bold shadow"
-                : "bg-gray-100 text-gray-600 hover:bg-blue-100"
-            } text-sm transition`}
-            onClick={() => handleSortChange(tab.key)}
-          >
-            {tab.label}
-          </button>
-        ))}
+        {/* 並び替えタブ */}
+        <div className="mb-4 flex space-x-2">
+          {SORT_TABS.map((tab) => (
+            <button
+              key={tab.key}
+              className={`px-3 py-1 rounded-t ${
+                sortKey === tab.key
+                  ? "bg-blue-500 text-white font-bold shadow"
+                  : "bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-slate-700"
+              } text-sm transition`}
+              onClick={() => handleSortChange(tab.key)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* 並び順に応じてリスト表示 */}
+        {sortKey === "limited" ? (
+          // 2カラム（限定・恒常）
+          <div className="grid grid-cols-2 gap-4">
+            {/* 限定武器 */}
+            <div>
+              <h2 className="text-sm font-semibold border-b-2 border-pink-400 text-pink-500 dark:text-pink-300 mb-2 text-center">限定武器</h2>
+              <div className="space-y-4">
+                {limitedWeapons.map((weapon) => (
+                  <WeaponCardVertical key={weapon.id} weapon={weapon} />
+                ))}
+                {limitedWeapons.length === 0 && <div className="text-xs text-gray-400 dark:text-gray-500 text-center">なし</div>}
+              </div>
+            </div>
+            {/* 恒常武器 */}
+            <div>
+              <h2 className="text-sm font-semibold border-b-2 border-sky-400 text-sky-600 dark:text-sky-300 mb-2 text-center">恒常武器</h2>
+              <div className="space-y-4">
+                {permanentWeapons.map((weapon) => (
+                  <WeaponCardVertical key={weapon.id} weapon={weapon} />
+                ))}
+                {permanentWeapons.length === 0 && <div className="text-xs text-gray-400 dark:text-gray-500 text-center">なし</div>}
+              </div>
+            </div>
+          </div>
+        ) : (
+          // 実装順（折りたたみ区切り）・共鳴順・特質順
+          <div className="space-y-6">
+            {sortKey === "default"
+              ? renderCollapsiblePeriods()
+              : sortedWeapons.map((weapon) => (
+                  <WeaponCardHorizontal key={weapon.id} weapon={weapon} />
+                ))
+            }
+          </div>
+        )}
       </div>
-
-      {/* 並び順に応じてリスト表示 */}
-      {sortKey === "limited" ? (
-        // 2カラム（限定・恒常）
-        <div className="grid grid-cols-2 gap-4">
-          {/* 限定武器 */}
-          <div>
-            <h2 className="text-sm font-semibold border-b-2 border-pink-400 text-pink-500 mb-2 text-center">限定武器</h2>
-            <div className="space-y-4">
-              {limitedWeapons.map((weapon) => (
-                <WeaponCardVertical key={weapon.id} weapon={weapon} />
-              ))}
-              {limitedWeapons.length === 0 && <div className="text-xs text-gray-400 text-center">なし</div>}
-            </div>
-          </div>
-          {/* 恒常武器 */}
-          <div>
-            <h2 className="text-sm font-semibold border-b-2 border-sky-400 text-sky-600 mb-2 text-center">恒常武器</h2>
-            <div className="space-y-4">
-              {permanentWeapons.map((weapon) => (
-                <WeaponCardVertical key={weapon.id} weapon={weapon} />
-              ))}
-              {permanentWeapons.length === 0 && <div className="text-xs text-gray-400 text-center">なし</div>}
-            </div>
-          </div>
-        </div>
-      ) : (
-        // 実装順（折りたたみ区切り）・共鳴順・特質順
-        <div className="space-y-6">
-          {sortKey === "default"
-            ? renderCollapsiblePeriods()
-            : sortedWeapons.map((weapon) => (
-                <WeaponCardHorizontal key={weapon.id} weapon={weapon} />
-              ))
-          }
-        </div>
-      )}
-    </div>
-   </>
+    </>
   );
 }
 
@@ -360,7 +360,7 @@ function WeaponCardHorizontal({ weapon }: { weapon: any }) {
   );
 
   return (
-    <div className="flex flex-col sm:flex-row items-center border p-2 sm:p-4 rounded shadow hover:bg-gray-50">
+    <div className="flex flex-col sm:flex-row items-center border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 p-2 sm:p-4 rounded shadow hover:bg-gray-50 dark:hover:bg-slate-800">
       {/* 左: レア度＋武器画像＋名前 */}
       <div className="flex items-center">
         {/* レア度 */}
@@ -391,7 +391,7 @@ function WeaponCardHorizontal({ weapon }: { weapon: any }) {
             className="rounded"
           />
           <span
-            className="text-sm sm:text-base text-blue-700 mt-1 hover:underline text-center font-semibold"
+            className="text-sm sm:text-base text-blue-700 dark:text-blue-400 mt-1 hover:underline text-center font-semibold"
             style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "7.5rem" }}
             title={weapon.name}
           >
@@ -402,7 +402,7 @@ function WeaponCardHorizontal({ weapon }: { weapon: any }) {
       {/* 右: 共鳴＋特質 */}
       <div className="flex flex-row items-center ml-4">
         {resonanceTag && (
-          <div className="flex flex-col items-center w-16 sm:w-20 mr-2">
+          <div className="flex flex-col items-center w-16 sm:w-20 mr-2 text-gray-900 dark:text-gray-100">
             <Image
               src={`/images/${resonanceTag}.png`}
               alt={resonanceTag}
@@ -414,7 +414,7 @@ function WeaponCardHorizontal({ weapon }: { weapon: any }) {
         )}
         <div className="flex space-x-2 sm:space-x-3">
           {traitTags.map((tag: string) => (
-            <div key={tag} className="flex flex-col items-center">
+            <div key={tag} className="flex flex-col items-center text-gray-900 dark:text-gray-100">
               <Image
                 src={`/images/${tag}.png`}
                 alt={tag}
@@ -448,7 +448,7 @@ function WeaponCardVertical({ weapon }: { weapon: any }) {
 
   return (
     <div
-      className="flex flex-col items-center justify-between border p-2 sm:p-4 rounded shadow hover:bg-gray-50 w-full"
+      className="flex flex-col items-center justify-between border border-gray-300 dark:border-gray-700 bg-white dark:bg-slate-900 p-2 sm:p-4 rounded shadow hover:bg-gray-50 dark:hover:bg-slate-800 w-full"
     >
       {/* レア度 */}
       <div className="w-16 flex justify-center mb-2 sm:mb-0">
@@ -477,13 +477,13 @@ function WeaponCardVertical({ weapon }: { weapon: any }) {
           height={64}
           className="rounded"
         />
-        <span className="text-xs sm:text-sm text-blue-700 mt-1 hover:underline text-center">
+        <span className="text-xs sm:text-sm text-blue-700 dark:text-blue-400 mt-1 hover:underline text-center">
           {weapon.name}
         </span>
       </Link>
 
       {/* 共鳴 */}
-      <div className="flex flex-col items-center w-20 sm:w-24">
+      <div className="flex flex-col items-center w-20 sm:w-24 text-gray-900 dark:text-gray-100">
         {resonanceTag && (
           <>
             <Image
@@ -500,7 +500,7 @@ function WeaponCardVertical({ weapon }: { weapon: any }) {
       {/* 特質 */}
       <div className="flex space-x-2 sm:space-x-4">
         {traitTags.map((tag: string) => (
-          <div key={tag} className="flex flex-col items-center">
+          <div key={tag} className="flex flex-col items-center text-gray-900 dark:text-gray-100">
             <Image
               src={`/images/${tag}.png`}
               alt={tag}

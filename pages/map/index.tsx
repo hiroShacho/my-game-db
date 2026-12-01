@@ -114,7 +114,7 @@ function CaptionedImage({
             }}
           />
         </div>
-        <div className="bg-cyan-50 px-2 py-1 text-xs text-cyan-900 border-t border-cyan-200 text-center w-full"
+        <div className="bg-cyan-50 dark:bg-slate-800 px-2 py-1 text-xs text-cyan-900 dark:text-cyan-100 border-t border-cyan-200 dark:border-slate-600 text-center w-full"
           style={{ maxWidth: width, width: "100%" }}>
           {caption}
         </div>
@@ -152,7 +152,7 @@ function CaptionedVideo({ src, caption, width = 320, height = 180 }: { src: stri
         <video src={src} controls width={width} height={height} style={{ background: "#222", width: "100%", maxWidth: width, height: "auto" }}>
           {caption}
         </video>
-        <div className="bg-cyan-50 px-2 py-1 text-xs text-cyan-900 border-t border-cyan-200 text-center w-full" style={{ maxWidth: width, width: "100%" }}>
+        <div className="bg-cyan-50 dark:bg-slate-800 px-2 py-1 text-xs text-cyan-900 dark:text-cyan-100 border-t border-cyan-200 dark:border-slate-600 text-center w-full" style={{ maxWidth: width, width: "100%" }}>
           {caption}
         </div>
       </div>
@@ -200,27 +200,27 @@ function MapIndexPage() {
           </li>
         </ul>
         <SectionTitle icon="star">レッドコア探索（制作中）</SectionTitle>
-        <div className="mb-3 text-lg text-gray-800">
+        <div className="mb-3 text-lg text-gray-800 dark:text-gray-200">
           レッドコアが手に入る探索ポイントについて以下にまとめておく。<br />
           基本的にマップ上に補給庫のアイコンは表示されないので注意しよう。
         </div>
 
         {/* レッドコア探索まとめ目次 */}
         <div className="flex justify-center mb-5">
-          <div className="bg-white/80 border-2 border-cyan-300 rounded-xl shadow px-6 py-4 max-w-md w-full">
-            <div className="text-lg font-bold text-cyan-900 mb-2 text-center">地域別レッドコア探索まとめ目次</div>
+          <div className="bg-white/80 dark:bg-slate-900/80 border-2 border-cyan-300 dark:border-slate-600 rounded-xl shadow px-6 py-4 max-w-md w-full">
+            <div className="text-lg font-bold text-cyan-900 dark:text-cyan-100 mb-2 text-center">地域別レッドコア探索まとめ目次</div>
             <ul className="list-disc ml-6 text-base">
               <li>
-                <a href="#redcore-artificialisland" className="text-blue-700 hover:underline">人工島</a>
+                <a href="#redcore-artificialisland" className="text-blue-700 dark:text-blue-300 hover:underline">人工島</a>
               </li>
               <li>
-                <a href="#redcore-vera" className="text-blue-700 hover:underline">ヴェラ</a>
+                <a href="#redcore-vera" className="text-blue-700 dark:text-blue-300 hover:underline">ヴェラ</a>
               </li>
               <li>
-                <a href="#redcore-mirroria" className="text-blue-700 hover:underline">ミラポリス</a>
+                <a href="#redcore-mirroria" className="text-blue-700 dark:text-blue-300 hover:underline">ミラポリス</a>
               </li>
               <li>
-                <a href="#redcore-abyss" className="text-blue-700 hover:underline">秩序無きアビス</a>
+                <a href="#redcore-abyss" className="text-blue-700 dark:text-blue-300 hover:underline">秩序無きアビス</a>
               </li>
             </ul>
           </div>
@@ -243,7 +243,7 @@ function MapIndexPage() {
             }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           0号基地のトラック内にあるレッドコアその1<br />
           「鉱山拠点」北にある浮島の下のワープからトラック内に侵入できる
         </div>
@@ -253,7 +253,7 @@ function MapIndexPage() {
             { src: "/map/ArtificialIsland_redcore1_3.PNG", alt: "浮島下のワープ", caption: "浮島の下にワープがある" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           浮島へは「転送ゲート：鉄さびキャンプ」付近のワープから「転送ゲート：イーグルの巣」のある上空の足場に登り、そこから浮島に向かって飛んでいこう
           <br />
           上空の足場に登った際に転送ゲートを開放するのも忘れずに
@@ -277,7 +277,7 @@ function MapIndexPage() {
             { src: "/map/ArtificialIsland_redcore2_1.PNG", alt: "トラックその2", caption: "トラックその2" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「0号基地」のトラック内にあるレッドコアその2<br />
           「0号基地」付近にある浮島の下のワープからトラック内に侵入できる<br />
           浮島にはその1と同じく「イーグルの巣」から飛んでいこう
@@ -291,7 +291,7 @@ function MapIndexPage() {
 
         {/* 日照り島：■項目のみNew_ver_info.tsx風 */}
         <SectionDivider icon="■">日照り島（バリアに覆われた島）　</SectionDivider>
-        <div className="text-gray-600 text-base mb-4">
+        <div className="text-gray-600 dark:text-gray-300 text-base mb-4">
           非常に長い手順が必要なので画像を含めた解説を別ページで作成中
         </div>
 
@@ -302,7 +302,7 @@ function MapIndexPage() {
 
         {/* スレーター渓谷北部：■項目のみNew_ver_info.tsx風 */}
         <SectionDivider icon="■">「スレーター渓谷」北部　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">壁の裏にある補給庫</div>
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">壁の裏にある補給庫</div>
         <ImageRow
           images={[
             { src: "/map/Vera_redcore1_1.PNG", alt: "壁裏に隠された補給庫", caption: "壁裏に隠された補給庫" },
@@ -312,7 +312,7 @@ function MapIndexPage() {
 
         {/* こだまの滝付近：■項目のみNew_ver_info.tsx風 */}
         <SectionDivider icon="■">瘴気の沼：「こだまの滝」付近　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">滝付近の崖の中腹にある補給庫</div>
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">滝付近の崖の中腹にある補給庫</div>
         <ImageRow
           images={[
             { src: "/map/Vera_redcore2_1.PNG", alt: "滝近くの中腹にある補給庫", caption: "滝近くの中腹にある補給庫" },
@@ -327,7 +327,7 @@ function MapIndexPage() {
             { src: "/map/Vera_redcore3_1.PNG", alt: "転送ゲートからすぐそこにある", caption: "転送ゲートからすぐそこにある" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           転送ゲートのすぐ近くにある補給庫<br />
           晴れの時限定で取れる補給庫<br />
           雨が降っていると水位が上がって取れない
@@ -341,7 +341,7 @@ function MapIndexPage() {
 
         {/* 海底トンネル上空の樹周辺の足場：■項目のみNew_ver_info.tsx風 */}
         <SectionDivider icon="■">瘴気の沼：「海底トンネル」上空の樹周辺の足場　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           下から登るのではなく周囲の崖からジェットパックを使って渡ろう
         </div>
         <ImageRow
@@ -358,7 +358,7 @@ function MapIndexPage() {
             { src: "/map/Vera_redcore5_1.PNG", alt: "転送ゲートから徒歩で行ける範囲", caption: "転送ゲートから徒歩で行ける範囲" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           晴れの時限定で取れる補給庫<br />
           雨が降っていると水位が上がって取れない
         </div>
@@ -376,7 +376,7 @@ function MapIndexPage() {
             { src: "/map/Vera_redcore6_1.PNG", alt: "ギミックは崖の上にある", caption: "ギミックは崖の上にある" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           崖の上にあるギミックを解くとレッドコアを獲得できる<br />
           ギミック周辺にはラフレシアが生えており、この周辺にいるとラフレシアの毒で持続ダメージを受ける<br />
           【啓示の種】があればモンスターの卵で【発芽した啓示の種】を入手してラフレシアを閉じることが可能だが戦闘が必要なので一旦ここではごり押しする方法だけ解説<br />
@@ -388,7 +388,7 @@ function MapIndexPage() {
             { src: "/map/Vera_redcore6_3.PNG", alt: "浄水装置で毒を中和", caption: "浄水装置で毒を中和（時間制限あり）" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           ギミックは決まった順番で床を踏むだけなので、落ち着いて順番通りに踏めば特別な手順は必要ない。
         </div>
         {/* Vera_redcore6_4.PNG のサイズを大きく */}
@@ -397,7 +397,7 @@ function MapIndexPage() {
             { src: "/map/Vera_redcore6_4.PNG", alt: "ラフレシアの位置を目印にして踏んでいこう", caption: "ラフレシアの位置を目印にして踏んでいこう", width: 640, height: 360 }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           床は順番通りに踏んでいれば多少時間を開けても大丈夫なので、何回かに分けて踏むとダメージを受けずに攻略できるぞ！
         </div>
         {/* Vera_redcore6_5.mp4 のサイズを大きく */}
@@ -411,7 +411,7 @@ function MapIndexPage() {
 
         {/* ■「アミューズランド」北の上空 */}
         <SectionDivider icon="■">「アミューズランド」北の上空　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「アミューズランド」北のビルの上にある<br />
           ジェットパックで届く高さにある
         </div>
@@ -424,7 +424,7 @@ function MapIndexPage() {
 
         {/* ■「クールランド」の観覧車の頂上 */}
         <SectionDivider icon="■">「クールランド」の観覧車の頂上　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           観覧車に乗って頂上まで待っているとレッドコアが見える<br />
           観覧車の中で待つより観覧車の上で待った方が取りやすい
         </div>
@@ -437,7 +437,7 @@ function MapIndexPage() {
 
         {/* ■「星の海アパート」南の上空 */}
         <SectionDivider icon="■">「星の海アパート」南の上空　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「星の海アパート」南の上空にあるレッドコア<br />
           かなり高い位置にあるので、近くの一番高いビルの屋上から飛んで近づこう！<br />
           飛ぶ前にマップにピンを打っておくと位置が調整しやすいかも？（探索ポイント自体は近づけば表示される）
@@ -454,7 +454,7 @@ function MapIndexPage() {
 
         {/* ■「環状ビル・西サーキット」屋上の上空 */}
         <SectionDivider icon="■">「環状ビル・西サーキット」屋上の上空　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「環状ビル・西サーキット」屋上の上空にあるレッドコア<br />
           ジェットパックで飛んでからジェットパックを使用したまま1回ジャンプすれば届く高さにある<br />
           オムニアム砲の柱を立ててそこから飛ぶのもあり
@@ -468,7 +468,7 @@ function MapIndexPage() {
 
         {/* ■「ミラリア通り」の巨大壁画 */}
         <SectionDivider icon="■">「ミラリア通り」の巨大壁画　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「ミラリア通り」の巨大壁画にあるレッドコア<br />
           近くの建物の屋根から壁画に飛ぶと近くに見える
         </div>
@@ -481,7 +481,7 @@ function MapIndexPage() {
 
         {/* ■「ミラリア通り」の橋の上空その① */}
         <SectionDivider icon="■">「ミラリア通り」の橋の上空その①　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「ミラリア通り」の橋の上空にあるレッドコア<br />
           少し高い位置にあり、ジェットパックで飛んでからジェットパック使用中に1回ジャンプして、ジェットパックを解除したら再びジャンプすれば届く<br />
           操作が分からない場合はオムニアム砲で柱を立てよう
@@ -495,7 +495,7 @@ function MapIndexPage() {
 
         {/* ■「ミラリア通り」の橋の上空その② */}
         <SectionDivider icon="■">「ミラリア通り」の橋の上空その②　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「ミラリア通り」の橋の上空にあるレッドコア<br />
           かなり高い位置にあるので橋の西にある建物の屋上から飛んでいこう
         </div>
@@ -508,7 +508,7 @@ function MapIndexPage() {
 
         {/* ■「のびのび広場」南にある上空のレールの真下 */}
         <SectionDivider icon="■">「のびのび広場」南にある上空のレールの真下　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「のびのび広場」南にある上空のレールの真下にあるレッドコア<br />
           近くの建物を登ってレールまで飛んで、レールの上からジェットパックで取りに行こう
         </div>
@@ -521,7 +521,7 @@ function MapIndexPage() {
 
         {/* ■「水鏡台」の月のオブジェクト頂上 */}
         <SectionDivider icon="■">「水鏡台」の月のオブジェクト頂上　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「水鏡台」の月のオブジェクト頂上にあるレッドコア<br />
           登りさえすれば簡単に取れる
         </div>
@@ -543,7 +543,7 @@ function MapIndexPage() {
 
         {/* ■「危険物質実験室」の上空 */}
         <SectionDivider icon="■">「危険物質実験室」の上空　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           「危険物質実験室」屋上の上空にあるレッドコア<br />
           かなり高い位置にあり、ビル屋上にオムニアム砲で柱を立ててジェットパックを使っても届かない<br />
           そのため昔はヴェラオベリスクからここまで飛んで来るというのが一般的なやり方だったが、ビル屋上の「M-sec」の看板にオムニアム砲で柱を立てたら行けてしまったのでそちらの方法を推奨する<br />
@@ -572,7 +572,7 @@ function MapIndexPage() {
 
         {/* ■ワールドボス：ヘラの後ろ */}
         <SectionDivider icon="■">ワールドボス：ヘラの後ろ　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           ワールドボスのヘラがいる場所の後ろの目のような模様にレッドコアがある<br />
           ジェットパックなどで飛んでいくことで簡単に取得できるぞ！
         </div>
@@ -590,7 +590,7 @@ function MapIndexPage() {
 
         {/* ■三稜石の柱の最上階（アブサント・ガイア戦） */}
         <SectionDivider icon="■">三稜石の柱の最上階（アブサント・ガイア戦）　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           黒岩の祭壇の北にある三稜石の柱の最上階にあるレッドコア
         </div>
         <ImageRow
@@ -599,7 +599,7 @@ function MapIndexPage() {
             { src: "/map/Abyss_redcore2_2.PNG", alt: "アブサント・ガイアの部屋前にあるレッドコア", caption: "アブサント・ガイアの部屋前にあるレッドコア" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           三稜石の柱は結界が張られているので秩序無きアビスのマップ上にある4つの装置で結界を解除する必要がある。<br />
           結界は装置を調べるだけで解除可能なので、下記の画像の場所を探索しよう。
         </div>
@@ -621,7 +621,7 @@ function MapIndexPage() {
             { src: "/map/Abyss_redcore2_8.PNG", alt: "解除装置6", caption: "" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           全ての結界を解除したら三稜石の柱の中に入ってひたすら上に登ろう。<br />
           最上階前にあるギミックは柱が光った順に柱の下の床に触れればOK。<br />
           ギミックを解いた先ではアブサント・ガイアが待ち受けているので、これを倒してレッドコアをゲットしよう！
@@ -635,7 +635,7 @@ function MapIndexPage() {
 
         {/* ■黒岩塔の最上階 */}
         <SectionDivider icon="■">黒岩塔の最上階　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           黒岩の祭壇の南にある黒岩塔の最上階にあるレッドコア
         </div>
         <ImageRow
@@ -644,7 +644,7 @@ function MapIndexPage() {
             { src: "/map/Abyss_redcore3_2.PNG", alt: "最上階にあるレッドコア", caption: "最上階にあるレッドコア" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           黒岩塔も三稜石の柱と同じように結界が張られているので4つの装置を調べて結界を解除しよう。
         </div>
         <ImageRow
@@ -665,7 +665,7 @@ function MapIndexPage() {
             { src: "/map/Abyss_redcore3_8.PNG", alt: "解除装置6", caption: "" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           黒岩塔の最上階にはレッドコアがあり、その奥にある大睡蓮は塔の中の「洞窟のキノコ」のギミックを全てこなすことで解放・戦闘可能になる。
         </div>
         <ImageRow
@@ -676,7 +676,7 @@ function MapIndexPage() {
         />
         {/* ■第3都市：科学研究所のレッドコア（サブクエスト関連） */}
         <SectionDivider icon="■">第3都市：科学研究所のレッドコア（サブクエスト関連）　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           第3都市の科学研究所にあるレッドコア
         </div>
         <ImageRow
@@ -685,7 +685,7 @@ function MapIndexPage() {
             { src: "/map/Abyss_redcore4_2.PNG", alt: "サブクエストをこなすことで入れる部屋のレッドコア", caption: "サブクエストをこなすことで入れる部屋のレッドコア" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           科学研究所にいる作業用ドロイドからクエストを受けて設計図サンプルを5つ回収しよう。<br />
           サンプルの場所はクエストの案内がマップに表示されるのでそちらに従ってサンプルを回収していこう。
         </div>
@@ -700,7 +700,7 @@ function MapIndexPage() {
             { src: "/map/Abyss_redcore4_5.PNG", alt: "最初のサンプル回収後に残りのサンプルの場所も表示される", caption: "最初のサンプル回収後に残りのサンプルの場所も表示される" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           全てのサンプルを回収したら科学研究所に戻って権限取得の装置を調べよう。<br />
           全ての装置を調べて権限を獲得すると転送装置が起動可能になり、レッドコアのある部屋に入れるようになる。
         </div>
@@ -710,7 +710,7 @@ function MapIndexPage() {
             { src: "/map/Abyss_redcore4_7.PNG", alt: "レッドコアがある部屋への転送ゲートが起動する", caption: "レッドコアがある部屋への転送ゲートが起動する" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           部屋に入ったらすぐにレッドコアがあるのでゲットしよう。<br />
           また、奥の装置を起動することで第3都市の煌々鉱を採掘可能になるので必ず装置を起動しよう。
         </div>
@@ -723,7 +723,7 @@ function MapIndexPage() {
 
         {/* ■第3都市：調査センターのレッドコア（探索：フレンドリーな光キツネ関連） */}
         <SectionDivider icon="■">第3都市：調査センターのレッドコア（探索：フレンドリーな光キツネ関連）　</SectionDivider>
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           第3都市の調査センターで貰えるレッドコア<br />
           探索のフレンドリーな光キツネのギミックをこなすことで獲得できる
         </div>
@@ -733,7 +733,7 @@ function MapIndexPage() {
             { src: "/map/Abyss_redcore5_2.PNG", alt: "全ての行程をこなすとレッドコアを入手可能", caption: "全ての行程をこなすとレッドコアを入手可能" }
           ]}
         />
-        <div className="mb-2 text-lg text-gray-800">
+        <div className="mb-2 text-lg text-gray-800 dark:text-gray-200">
           第3都市の各所に存在するフレンドリーな光キツネに「バラの花びら」や「シーベリー」をあげる探索を進めると調査センターにキツネが増えていく。<br />
           15体ほどキツネの探索を終わらせると調査センターに計6体のキツネが出現し、このうちの喧嘩をしている2体に話しかけることで起動モジュールを獲得できる。<br />
           この起動モジュールを使って制御台を起動し、近くのドロイドに話しかけることでレッドコアを入手できる。

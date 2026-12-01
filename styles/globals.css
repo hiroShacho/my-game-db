@@ -1,16 +1,33 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* カスタムルート変数（任意） */
 :root {
+  --page-bg: #f9fafb;
+  --surface-bg: #ffffff;
+  --sidebar-bg: #f3f4f6;
+  --text-color: #111827;
+  --muted-text-color: #4b5563;
+  --border-color: #e5e7eb;
+  --link-color: #0066cc;
+
   --footer-bg: #f8f9fa;
   --footer-text: #333;
-  --link-color: #0066cc;
 }
 
-/* フッター用のスタイル例（必要に応じて） */
+html.dark {
+  --page-bg: #111827;
+  --surface-bg: #1f2937;
+  --sidebar-bg: #1f2937;
+  --text-color: #f3f4f6;
+  --muted-text-color: #9ca3af;
+  --border-color: #374151;
+  --link-color: #60a5fa;
+
+  --footer-bg: #1f2937;
+  --footer-text: #e5e7eb;
+}
+
 footer {
   background-color: var(--footer-bg);
   color: var(--footer-text);
@@ -30,7 +47,6 @@ footer a:hover {
   opacity: 0.4;
 }
 
-/* 丸枠クラスのスタイル追加 */
 .marker-circle {
   width: 32px;
   height: 32px;

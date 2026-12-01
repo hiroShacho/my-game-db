@@ -119,19 +119,19 @@ export default function Ver52NewCharaPage() {
           <h1 className="text-2xl sm:text-3xl font-bold mb-6">Ver6.5 新武器・ボリション・アバター特性まとめ</h1>
           <div className="mb-4 flex gap-2">
             <button
-              className={`px-4 py-2 rounded font-bold ${tab === "weapon" ? "bg-blue-500 text-white" : "bg-gray-100 text-gray-700"}`}
+              className={`px-4 py-2 rounded font-bold ${tab === "weapon" ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-200"}`}
               onClick={() => setTab("weapon")}
             >
               武器
             </button>
             <button
-              className={`px-4 py-2 rounded font-bold ${tab === "matrix" ? "bg-blue-500 text-white" : "bg-gray-100 text-gray-700"}`}
+              className={`px-4 py-2 rounded font-bold ${tab === "matrix" ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-200"}`}
               onClick={() => setTab("matrix")}
             >
               ボリション
             </button>
             <button
-              className={`px-4 py-2 rounded font-bold ${tab === "trait" ? "bg-blue-500 text-white" : "bg-gray-100 text-gray-700"}`}
+              className={`px-4 py-2 rounded font-bold ${tab === "trait" ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-200"}`}
               onClick={() => setTab("trait")}
             >
               アバター特性
@@ -155,12 +155,12 @@ export default function Ver52NewCharaPage() {
                   </h2>
                   <div className="flex flex-wrap gap-2">
                     {weapon.tags.map(tag => (
-                      <span key={tag} className="inline-block bg-blue-100 text-blue-800 text-xs sm:text-sm px-2 py-1 rounded">
+                      <span key={tag} className="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs sm:text-sm px-2 py-1 rounded">
                         {tag}
                       </span>
                     ))}
                   </div>
-                  <div className="text-xs sm:text-sm text-gray-700 whitespace-pre-line mt-2">
+                  <div className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 whitespace-pre-line mt-2">
                     {weapon.description}
                   </div>
                 </div>
@@ -168,33 +168,33 @@ export default function Ver52NewCharaPage() {
 
               {/* 評価テーブル */}
               <div className="overflow-x-auto mb-4">
-                <table className="w-full border border-gray-300 text-center bg-white rounded-lg shadow-sm">
+                <table className="w-full border border-gray-300 dark:border-slate-600 text-center bg-white dark:bg-slate-800 rounded-lg shadow-sm">
                   <thead>
                     <tr>
-                      <th className="border-b border-r border-gray-300 px-2 py-2 bg-yellow-100 font-semibold">
+                      <th className="border-b border-r border-gray-300 dark:border-slate-600 px-2 py-2 bg-yellow-100 dark:bg-yellow-900/50 font-semibold">
                         総合評価
                       </th>
-                      <th className="border-b border-r border-gray-300 px-2 py-2 bg-red-100 font-semibold">
+                      <th className="border-b border-r border-gray-300 dark:border-slate-600 px-2 py-2 bg-red-100 dark:bg-red-900/50 font-semibold">
                         アタッカー
                       </th>
-                      <th className="border-b border-r border-gray-300 px-2 py-2 bg-blue-100 font-semibold">
+                      <th className="border-b border-r border-gray-300 dark:border-slate-600 px-2 py-2 bg-blue-100 dark:bg-blue-900/50 font-semibold">
                         サポーター
                       </th>
-                      <th className="border-b border-r border-gray-300 px-2 py-2 bg-green-100 font-semibold">
+                      <th className="border-b border-r border-gray-300 dark:border-slate-600 px-2 py-2 bg-green-100 dark:bg-green-900/50 font-semibold">
                         リセマラ
                       </th>
-                      <th className="border-b border-gray-300 px-2 py-2 bg-gray-100 font-semibold">
+                      <th className="border-b border-gray-300 dark:border-slate-600 px-2 py-2 bg-gray-100 dark:bg-slate-700 font-semibold">
                         探索
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="px-2 py-4 border-r border-b border-gray-200 align-top font-bold text-lg">{weapon.ratingScore}</td>
-                      <td className="px-2 py-4 border-r border-b border-gray-200 align-top">{weapon.ratingAttacker}</td>
-                      <td className="px-2 py-4 border-r border-b border-gray-200 align-top">{weapon.ratingSupporter}</td>
-                      <td className="px-2 py-4 border-r border-b border-gray-200 align-top">{weapon.ratingReroll}</td>
-                      <td className="px-2 py-4 border-b border-gray-200 align-top">{weapon.ratingExplore}</td>
+                      <td className="px-2 py-4 border-r border-b border-gray-200 dark:border-slate-600 align-top font-bold text-lg">{weapon.ratingScore}</td>
+                      <td className="px-2 py-4 border-r border-b border-gray-200 dark:border-slate-600 align-top">{weapon.ratingAttacker}</td>
+                      <td className="px-2 py-4 border-r border-b border-gray-200 dark:border-slate-600 align-top">{weapon.ratingSupporter}</td>
+                      <td className="px-2 py-4 border-r border-b border-gray-200 dark:border-slate-600 align-top">{weapon.ratingReroll}</td>
+                      <td className="px-2 py-4 border-b border-gray-200 dark:border-slate-600 align-top">{weapon.ratingExplore}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -231,7 +231,7 @@ export default function Ver52NewCharaPage() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-xs text-gray-500">この武器には凸効果が存在しません。</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">この武器には凸効果が存在しません。</p>
                 )}
               </section>
             </section>
@@ -255,13 +255,13 @@ export default function Ver52NewCharaPage() {
               </div>
               <div className="space-y-3 mb-4">
                 {matrix.effects.map((eff, idx) => (
-                  <div key={idx} className="bg-gray-100 p-3 sm:p-4 rounded shadow">
-                    <div className="font-semibold text-sm sm:text-base text-gray-700 whitespace-pre-line">{eff.set}</div>
-                    <div className="text-sm sm:text-base text-gray-800 whitespace-pre-line">{eff.effect}</div>
+                  <div key={idx} className="bg-gray-100 dark:bg-slate-800 p-3 sm:p-4 rounded shadow">
+                    <div className="font-semibold text-sm sm:text-base text-gray-700 dark:text-gray-300 whitespace-pre-line">{eff.set}</div>
+                    <div className="text-sm sm:text-base text-gray-800 dark:text-gray-200 whitespace-pre-line">{eff.effect}</div>
                     {eff.tags && eff.tags.length > 0 && (
                       <div className="mt-1 flex flex-wrap gap-2">
                         {eff.tags.map((tag, i) => (
-                          <span key={i} className="text-xs sm:text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                          <span key={i} className="text-xs sm:text-sm bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded">
                             {tag}
                           </span>
                         ))}
@@ -271,10 +271,10 @@ export default function Ver52NewCharaPage() {
                 ))}
               </div>
               {/* 評価 */}
-              <div className="bg-gray-100 p-3 rounded space-y-1 mb-4">
-                <div className="font-semibold text-sm text-gray-700">評価</div>
-                <div className="text-yellow-700 font-bold">{matrix.ratingStars}</div>
-                <div className="text-sm text-gray-800">
+              <div className="bg-gray-100 dark:bg-slate-800 p-3 rounded space-y-1 mb-4">
+                <div className="font-semibold text-sm text-gray-700 dark:text-gray-300">評価</div>
+                <div className="text-yellow-700 dark:text-yellow-300 font-bold">{matrix.ratingStars}</div>
+                <div className="text-sm text-gray-800 dark:text-gray-200">
                   {matrix.ratingComment || "評価コメントは準備中です。"}
                 </div>
               </div>
@@ -298,20 +298,20 @@ export default function Ver52NewCharaPage() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-3 flex-1 justify-center">
-                  <div className="border rounded-md p-2 sm:p-4 bg-gray-50 shadow-sm">
+                  <div className="border rounded-md p-2 sm:p-4 bg-gray-50 dark:bg-slate-800 shadow-sm">
                     <h2 className="text-base sm:text-lg font-semibold mb-1">効果</h2>
-                    <div className="text-xs sm:text-sm text-gray-700 whitespace-pre-line font-mono">{trait.description}</div>
+                    <div className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 whitespace-pre-line font-mono">{trait.description}</div>
                   </div>
-                  <div className="border rounded-md p-2 sm:p-4 bg-gray-50 shadow-sm">
+                  <div className="border rounded-md p-2 sm:p-4 bg-gray-50 dark:bg-slate-800 shadow-sm">
                     <h2 className="text-base sm:text-lg font-semibold mb-1">評価</h2>
                     <p className="text-sm sm:text-base">{trait.rating || '評価は未設定です。'}</p>
                   </div>
                   {trait.tags && trait.tags.length > 0 && (
-                    <div className="border rounded-md p-2 sm:p-4 bg-gray-50 shadow-sm">
+                    <div className="border rounded-md p-2 sm:p-4 bg-gray-50 dark:bg-slate-800 shadow-sm">
                       <h2 className="text-base sm:text-lg font-semibold mb-1">タグ</h2>
                       <div className="flex flex-wrap gap-2">
                         {trait.tags.map((tag) => (
-                          <span key={tag} className="text-xs sm:text-sm bg-gray-200 text-gray-700 px-2 py-1 rounded">
+                          <span key={tag} className="text-xs sm:text-sm bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-gray-200 px-2 py-1 rounded">
                             {tag}
                           </span>
                         ))}
