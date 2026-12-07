@@ -12,11 +12,11 @@ export type RaidCard = {
 
 export const raidCards: RaidCard[] = [
   {
-    key: "EvolutionBeyond",
-    title: "超越進化",
-    href: "/raid/EvolutionBeyond",
+    key: "StellarManhunt",
+    title: "星間包囲",
+    href: "/raid/StellarManhunt",
     status: "開催中",
-    img: "/raid/EvolutionBeyond.PNG",
+    img: "/raid/StellarManhunt.PNG",
     borderColor: "border-emerald-400",
     badgeColor: "bg-emerald-100",
     badgeTextColor: "text-emerald-700",
