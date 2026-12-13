@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import Image from "next/image";
 import Breadcrumb from "@/components/Breadcrumb";
 import { AdSenseSidebarUnit } from "@/components/AdSenseSidebarUnit";
-import { ArrowUp, Menu } from "lucide-react";
+import { ArrowUp, Menu, Moon, Sun } from "lucide-react";
 import Link from "next/link";
 
 // NEWSデータ
@@ -14,7 +14,7 @@ const sidebarNewsItems = [
     text: [
       "「",
       { label: "大陸版情報", href: "/CN_info/" },
-      "」を更新。\nネタバレなので閲覧は自己責任でお願いします。",
+      "」を更新。\nネタバレなので閲覧は自己責任でお願いします。\nスマホ版のダークモードの切り替えをメニュー内に格納。",
     ],
     date: "2026/12/13",
   },
@@ -179,11 +179,20 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
 
   const [latestOpen, setLatestOpen] = useState(true);
   const [basicOpen, setBasicOpen] = useState(true);
   const [soloMultiOpen, setSoloMultiOpen] = useState(true);
   const [newbieOpen, setNewbieOpen] = useState(true);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    const isDark = savedTheme === "dark";
+
+    setDarkMode(isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, []);
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -197,6 +206,14 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
       window.removeEventListener("scroll", updateVisibility);
     };
   }, []);
+
+  const toggleTheme = () => {
+    const nextDarkMode = !darkMode;
+
+    setDarkMode(nextDarkMode);
+    document.documentElement.classList.toggle("dark", nextDarkMode);
+    localStorage.setItem("theme", nextDarkMode ? "dark" : "light");
+  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -316,9 +333,28 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
     </ul>
   );
 
+  const renderThemeButton = () => (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className="mb-3 flex w-full items-center justify-center gap-2 rounded-md border border-gray-300 bg-gray-100 px-3 py-2 text-sm font-semibold text-gray-800 shadow-sm transition hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:border-slate-500 dark:bg-slate-800 dark:text-gray-100 dark:hover:bg-slate-600"
+      aria-label={darkMode ? "ライトモードに切り替え" : "ダークモードに切り替え"}
+      aria-pressed={darkMode}
+    >
+      {darkMode ? (
+        <Sun className="h-4 w-4" aria-hidden="true" />
+      ) : (
+        <Moon className="h-4 w-4" aria-hidden="true" />
+      )}
+      <span>{darkMode ? "ライトモードに切り替え" : "ダークモードに切り替え"}</span>
+    </button>
+  );
+
   return (
     <div className="flex flex-col min-h-screen bg-page text-content">
       <Header
+        darkMode={darkMode}
+        onThemeToggle={toggleTheme}
         onSidebarToggle={() => setSidebarOpen(true)}
       />
       {/* モバイルサイドバー */}
@@ -344,6 +380,7 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
             </button>
           </div>
           <div className="p-4">
+            {renderThemeButton()}
             {/* サイト内検索 */}
             <input
               type="text"

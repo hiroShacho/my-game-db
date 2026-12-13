@@ -1,33 +1,20 @@
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, Moon, Sun } from "lucide-react";
 import { useRouter } from "next/router";
 
 export default function Header({
   onSidebarToggle,
+  darkMode,
+  onThemeToggle,
 }: {
   onSidebarToggle?: () => void;
+  darkMode: boolean;
+  onThemeToggle: () => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchInput, setSearchInput] = useState("");
-  const [darkMode, setDarkMode] = useState(false);
   const router = useRouter();
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const isDark = savedTheme === "dark";
-
-    setDarkMode(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
-  }, []);
-
-  const toggleTheme = () => {
-    const nextDarkMode = !darkMode;
-
-    setDarkMode(nextDarkMode);
-    document.documentElement.classList.toggle("dark", nextDarkMode);
-    localStorage.setItem("theme", nextDarkMode ? "dark" : "light");
-  };
 
   const handleSearch = (
     e: React.FormEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement>
@@ -52,8 +39,8 @@ export default function Header({
 
         <button
           type="button"
-          onClick={toggleTheme}
-          className="mr-2 inline-flex items-center gap-1.5 rounded-md border border-gray-500 bg-gray-700 px-2 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          onClick={onThemeToggle}
+          className="hidden lg:inline-flex mr-2 items-center gap-1.5 rounded-md border border-gray-500 bg-gray-700 px-2 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-400"
           aria-label={darkMode ? "ライトモードに切り替え" : "ダークモードに切り替え"}
           aria-pressed={darkMode}
           title={darkMode ? "ライトモードに切り替え" : "ダークモードに切り替え"}
