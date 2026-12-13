@@ -18,6 +18,7 @@ const cnCharacters = [
   { id: "zoye", name: "ゾーイ", subName: "Zoye" },
   { id: "wrenna", name: "レイナ", subName: "Wrenna" },
   { id: "painter", name: "ペインター", subName: "Painter" },
+  { id: "nemesisdawnshade", name: "ネメシス-曜影", subName: "NemesisDawnshade" },
 
   // 今後追加キャラもここに
 ];
