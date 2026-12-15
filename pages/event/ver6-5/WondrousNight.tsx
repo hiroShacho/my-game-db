@@ -132,6 +132,15 @@ export default function BrightonsSalvationPage() {
         </div>
 
         <SectionTitle icon="">ゴーストツアー（8人マッチ）【12/1～1/5】</SectionTitle>
+        <div className="rounded-lg shadow my-3 mx-auto w-full" style={{ maxWidth: 640 }}>
+          <Image
+            src="/ver_event/New_Event_2.PNG"
+            alt="ゴーストツアー"
+            width={640}
+            height={320}
+            style={{ width: "100%", height: "auto", display: "block" }}
+          />
+        </div>
         <div>
           8人マッチの追跡サバイバル。<br />
           ゴースト役が踏んだマスを踏むと加点、逆にゴーストが踏んでないマスを踏むと減点されてポイントが0になると脱落となる。<br />
@@ -139,16 +148,35 @@ export default function BrightonsSalvationPage() {
         </div>
 
         <SectionTitle icon="">カボチャ頭を探せ（ワールドマップ・箱開け）【12/8～1/5】</SectionTitle>
+        <div className="rounded-lg shadow my-3 mx-auto w-full" style={{ maxWidth: 640 }}>
+          <Image
+            src="/ver_event/New_Event_3.PNG"
+            alt="カボチャ頭を探せ"
+            width={640}
+            height={320}
+            style={{ width: "100%", height: "auto", display: "block" }}
+          />
+        </div>
         <div>
           期間中は毎日12時～22時の間、2時間ごとにミラポリスのマップ上にカボチャボックスが出現する。<br />
           カボチャボックスを毎日上限まで開ければそれだけでイベントポイントが溜まるので可能な限り参加しておきたい。<br />
+          例にもれずこのイベントも20時以降はポイント2倍なのでこれだけでポイントはマックスに出来る。（20時と22時は5箱開ければ3000ポイント）<br />
         </div>
 
         <SectionTitle icon="">魔物狩りの冒険隊（運命の包囲網PVE、8人マッチ）【12/15～1/5】</SectionTitle>
+        <div className="rounded-lg shadow my-3 mx-auto w-full" style={{ maxWidth: 640 }}>
+          <Image
+            src="/ver_event/New_Event_4.PNG"
+            alt="魔物狩りの冒険隊"
+            width={640}
+            height={320}
+            style={{ width: "100%", height: "auto", display: "block" }}
+          />
+        </div>
         <div>
           8人マッチのPVE（運命の包囲網形式）。<br />
           完全なPVEなので普段は包囲網をやらない人でも気楽に参加できるぞ！<br />
-          大体は新武器を使うと滅茶苦茶火力を出せる。<br />
+          ラクシス武器の火力が飛びぬけているので最低ランクでも良いのでまずはラクシス武器を探そう。<br />
         </div>
 
 
