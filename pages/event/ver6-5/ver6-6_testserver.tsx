@@ -89,15 +89,15 @@ function MediaRow({
 }
 
 export default function Ver535TestServer() {
-  const [showDetail, setShowDetail] = useState(false);
+  const [showDetail, setShowDetail] = useState(true);
 
   return (
     <>
       <Head>
-        <title>【幻塔攻略】Ver6.5先行テストサーバー | 幻塔攻略データベース</title>
+        <title>【幻塔攻略】Ver6.6先行テストサーバー | 幻塔攻略データベース</title>
         <meta
           name="description"
-          content="幻塔（Tower of Fantasy）のVer6.5先行テストサーバーの情報まとめページ。"
+          content="幻塔（Tower of Fantasy）のVer6.6先行テストサーバーの情報まとめページ。"
         />
       </Head>
 
@@ -118,7 +118,7 @@ export default function Ver535TestServer() {
             {showDetail && (
               <div className="mt-3">
                 <p className="text-base sm:text-lg mb-3">
-                  公式DiscordサーバーにてVer6.5先行テストサーバーの募集がスタートしました！
+                  公式DiscordサーバーにてVer6.6先行テストサーバーの募集がスタートしました！
                 </p>
 
                 <CaptionedMedia
@@ -149,9 +149,9 @@ export default function Ver535TestServer() {
                 />
 
                 <p className="mb-3">
-                  応募期間は9日(月)11時までなので、早めに応募しておきましょう！
+                  応募期間は12月21日(月)11時までなので、早めに応募しておきましょう！
                   <br />
-                  応募フォームに書いてある情報によると、テストの開始は11月11日(水)からとなっています。
+                  応募フォームに書いてある情報によると、テストの開始は12月23日(水)からとなっています。
                 </p>
 
                 <div className="mb-4 text-red-800 dark:text-red-300 font-bold">
@@ -174,15 +174,15 @@ export default function Ver535TestServer() {
           </h2>
         </section>
 
-        {true && (
+        {false && (
           <section className="space-y-8">
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <span className="font-bold text-base sm:text-lg">
-                  ■新キャラクター・ヘイリーペインター！
+                  ■新キャラクター・ネメシス！
                 </span>
                 <Link
-                  href="/event/ver6-4/NewChara"
+                  href="/event/ver6-5/NewChara"
                   className="text-blue-700 dark:text-blue-300 hover:underline font-semibold text-sm"
                 >
                   キャラ詳細ページはこちら
@@ -191,12 +191,12 @@ export default function Ver535TestServer() {
 
               <div className="flex-1 min-w-0" style={{ maxWidth: 640 }}>
                 <Link
-                  href="/event/ver6-4/NewChara"
+                  href="/event/ver6-5/NewChara"
                   className="flex-shrink-0 block"
                 >
                   <Image
                     src="/ver_event/New_Event_6_3.PNG"
-                    alt="ペインターイベント画像"
+                    alt="ネメシスイベント画像"
                     width={640}
                     height={360}
                     className="rounded shadow object-contain w-full h-auto"
@@ -230,25 +230,25 @@ export default function Ver535TestServer() {
               </div>
 
               <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>ストーリー34章追加</li>
+                <li>ストーリー35章追加</li>
               </ul>
               <MediaRow
                 items={[
-                  { src: "/ver_event/New_Event_6_4.PNG", alt: "ストーリー34章" },
+                  { src: "/ver_event/New_Event_6_4.PNG", alt: "ストーリー35章" },
                 ]}
               />
 
               <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>アントリア恒常入り（キャロットは次バージョンになりそう）</li>
+                <li>キャロット恒常入り（次バージョンで恒常入りがあるかは不明）</li>
               </ul>
               <MediaRow
                 items={[
-                  { src: "/ver_event/New_Event_6_5.PNG", alt: "アントリア" },
+                  { src: "/ver_event/New_Event_6_5.PNG", alt: "キャロット" },
                 ]}
               />
 
               <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>先鋒クラッシュ：ナント追加</li>
+                <li>先鋒クラッシュ：追加</li>
               </ul>
               <MediaRow
                 items={[
@@ -257,7 +257,7 @@ export default function Ver535TestServer() {
               />
 
               <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>在りし日の幻・超域：86階追加</li>
+                <li>在りし日の幻・超域：87階追加</li>
               </ul>
               <MediaRow
                 items={[
@@ -266,7 +266,7 @@ export default function Ver535TestServer() {
               />
 
               <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>幻影の序列・四属性37階：ナクア追加</li>
+                <li>幻影の序列・四属性38階：追加</li>
               </ul>
               <MediaRow
                 items={[
@@ -275,11 +275,11 @@ export default function Ver535TestServer() {
               />
 
               <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>ワールドボス復活が5分に短縮</li>
+                <li>討伐作戦等のマルチコンテンツにソロ挑戦可能に</li>
               </ul>
               <MediaRow
                 items={[
-                  { src: "/ver_event/New_Event_6_9.mp4", alt: "ワルボ5分" },
+                  { src: "/ver_event/New_Event_6_9.mp4", alt: "ソロ挑戦" },
                 ]}
               />
             </div>

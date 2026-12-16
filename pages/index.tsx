@@ -249,7 +249,8 @@ export default function Home() {
               </div>
             </Link>
 
-{/* --- replace the "Ver6.5テストサーバー" Link block with a non-clickable placeholder --- */}
+{/* --- replace the "Ver6.6テストサーバー" Link block with a non-clickable placeholder --- */}
+            <Link href="/event/ver6-5/ver6-6_testserver" className="block">
               <div
                 className="
                   relative rounded shadow h-40 flex flex-col justify-end overflow-hidden group
@@ -257,10 +258,11 @@ export default function Home() {
                   hover:scale-105
                   hover:shadow-2xl
                   hover:ring-2 hover:ring-sky-400
-                  cursor-default
+                  {/*cursor-default*/}
+                  cursor-pointer
                 "
                 style={{
-                  backgroundImage: "url('/ver_event/Event_pre_img.png')",
+                  backgroundImage: "url('/ver_event/New_Event_6.PNG')",
                   backgroundSize: "cover",
                   backgroundPosition: "center top"
                 }}
@@ -271,10 +273,11 @@ export default function Home() {
                     Ver6.6テストサーバー
                   </h3>
                   <p className="text-sm sm:text-base text-white drop-shadow">
-                    テストサーバーの詳細をチェック！（未開催）
+                    テストサーバーの詳細をチェック！
                   </p>
                 </div>
               </div>
+            </Link>
 
 {/* --- replace the "探索攻略　ロックハート" Link block with a non-clickable placeholder --- */}
             <Link href="/map/Lockhart_EverspringIsland" className="block">
