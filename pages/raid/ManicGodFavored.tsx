@@ -187,12 +187,18 @@ export default function ManicGodFavoredPage() {
 
         <pre className="whitespace-pre-wrap bg-emerald-50 border border-emerald-100 rounded px-4 py-3 text-sm text-emerald-800">
 
-この拘束はボーンクラッシャーに対して一定回数攻撃を当てることで解除でき、解除に成功すると最大HP5～10%程のダメージを与えられる。
+この拘束はボーンクラッシャーの頭上が光ったタイミングで通常攻撃を当ててパリィを決めると解除でき、解除に成功すると最大HP5～10%程のダメージを与えられる。
 また、拘束解除直後はダメージが通りやすくなっているので可能ならこのタイミングに大技を合わせるようにしたい。
         </pre>
 
         <CaptionedMedia
-          src="/raid/ManicGodFavored_2_2.mp4"
+          src="/raid/ManicGodFavored_2_2_2.PNG"
+          alt="パリィのサイン"
+          caption="パリィのサイン"
+          maxWidth={640}
+        />
+        <CaptionedMedia
+          src="/raid/ManicGodFavored_2_2_1.mp4"
           alt="一定回数ヒットで拘束解除 ＆ ギミックダメージ"
           caption="一定回数ヒットで拘束解除 ＆ ギミックダメージ"
           maxWidth={640}
@@ -200,7 +206,7 @@ export default function ManicGodFavoredPage() {
 
         <pre className="whitespace-pre-wrap bg-emerald-50 border border-emerald-100 rounded px-4 py-3 text-sm text-emerald-800">
 
-全員でひたすら攻撃するだけで解除できてダメージも大きいため、今回の討伐はこのギミックと剛毅・恩恵の固定ダメージと斬殺効果だけでもクリア可能となっている。
+全員でひたすら通常攻撃するだけで解除できてダメージも大きいため、今回の討伐はこのギミックと剛毅・恩恵の固定ダメージと斬殺効果だけでもクリア可能となっている。
         </pre>
 
         <SectionTitle icon="⛲">ギミック③：先導者の力 &amp; 血と酒</SectionTitle>
