@@ -12,11 +12,11 @@ export type RaidCard = {
 
 export const raidCards: RaidCard[] = [
   {
-    key: "ManicGodFavored",
-    title: "暴走する神眷",
-    href: "/raid/ManicGodFavored",
+    key: "BlackJadeWarrior",
+    title: "玄玉凶兵",
+    href: "/raid/BlackJadeWarrior",
     status: "開催中",
-    img: "/raid/ManicGodFavored.PNG",
+    img: "/raid/BlackJadeWarrior.PNG",
     borderColor: "border-emerald-400",
     badgeColor: "bg-emerald-100",
     badgeTextColor: "text-emerald-700",
