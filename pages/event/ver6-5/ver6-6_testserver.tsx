@@ -89,7 +89,7 @@ function MediaRow({
 }
 
 export default function Ver535TestServer() {
-  const [showDetail, setShowDetail] = useState(true);
+  const [showDetail, setShowDetail] = useState(false);
 
   return (
     <>
@@ -174,12 +174,12 @@ export default function Ver535TestServer() {
           </h2>
         </section>
 
-        {false && (
+        {true && (
           <section className="space-y-8">
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <span className="font-bold text-base sm:text-lg">
-                  ■新キャラクター・ネメシス！
+                  ■新キャラクター・ネメシス・ルミナスシャドウ！
                 </span>
                 <Link
                   href="/event/ver6-5/NewChara"
@@ -196,7 +196,7 @@ export default function Ver535TestServer() {
                 >
                   <Image
                     src="/ver_event/New_Event_6_3.PNG"
-                    alt="ネメシスイベント画像"
+                    alt="ネメシス・ルミナスシャドウイベント画像"
                     width={640}
                     height={360}
                     className="rounded shadow object-contain w-full h-auto"
@@ -214,7 +214,7 @@ export default function Ver535TestServer() {
                 <div className="aspect-video overflow-hidden rounded shadow">
                   <iframe
                     className="w-full h-full"
-                    src="https://www.youtube-nocookie.com/embed/IA2UVMEdB_U"
+                    src="https://www.youtube-nocookie.com/embed/Mj-mVIRN_UM"
                     title="YouTube動画"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerPolicy="strict-origin-when-cross-origin"
@@ -228,58 +228,66 @@ export default function Ver535TestServer() {
               <div className="font-bold text-base sm:text-lg mb-2">
                 ■各種コンテンツ追加
               </div>
-
-              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>ストーリー35章追加</li>
-              </ul>
-              <MediaRow
-                items={[
-                  { src: "/ver_event/New_Event_6_4.PNG", alt: "ストーリー35章" },
-                ]}
-              />
-
               <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
                 <li>キャロット恒常入り（次バージョンで恒常入りがあるかは不明）</li>
               </ul>
+              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
+                <li>アバター着せ替え機能追加（現状はネメシス・ルミナスシャドウのみ、武器完凸が解放条件）</li>
+              </ul>
+              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
+                <li>ストーリー35章追加</li>
+              </ul>
+              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
+                <li>新マップ「裂け目の虫の巣（リヴィタ2層）」追加</li>
+              </ul>
+              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
+                <li>新ワールドボス「地獄の幽螟」追加</li>
+              </ul>
+              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
+                <li>リヴィタ・時空の中心付近にトップハンター追加</li>
+              </ul>
+              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
+                <li>「原鉱・燦耀」追加</li>
+              </ul>
               <MediaRow
                 items={[
-                  { src: "/ver_event/New_Event_6_5.PNG", alt: "キャロット" },
+                  { src: "/ver_event/New_Event_6_4.PNG", alt: "キャロット恒常入り" },
+                  { src: "/ver_event/New_Event_6_5.PNG", alt: "アバター着せ替え" },
+                ]}
+              />
+              <MediaRow
+                items={[
+                  { src: "/ver_event/New_Event_6_6.PNG", alt: "裂け目の虫の巣" },
+                  { src: "/ver_event/New_Event_6_7.PNG", alt: "地獄の幽螟" },
                 ]}
               />
 
               <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>先鋒クラッシュ：追加</li>
+                <li>討伐作戦・終焉試練にソロ挑戦可能に</li>
+              </ul>
+              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
+                <li>討伐作戦・終焉試練にドロイド仲間を追加（ソロ討伐支援機能）</li>
+              </ul>
+              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
+                <li>終焉試練にドロイド仲間無しでクリアした際の追加報酬あり？</li>
               </ul>
               <MediaRow
                 items={[
-                  { src: "/ver_event/New_Event_6_6.PNG", alt: "ナント" },
+                  { src: "/ver_event/New_Event_6_8.mp4", alt: "ドロイド仲間・討伐作戦" },
+                ]}
+              />
+              <MediaRow
+                items={[
+                  { src: "/ver_event/New_Event_6_9.mp4", alt: "ドロイド仲間・終焉試練" },
                 ]}
               />
 
               <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>在りし日の幻・超域：87階追加</li>
+                <li>先鋒クラッシュ：ケイロン追加</li>
               </ul>
               <MediaRow
                 items={[
-                  { src: "/ver_event/New_Event_6_7.PNG", alt: "在りし日" },
-                ]}
-              />
-
-              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>幻影の序列・四属性38階：追加</li>
-              </ul>
-              <MediaRow
-                items={[
-                  { src: "/ver_event/New_Event_6_8.PNG", alt: "ナクア" },
-                ]}
-              />
-
-              <ul className="list-disc list-inside mb-3 text-sm sm:text-base">
-                <li>討伐作戦等のマルチコンテンツにソロ挑戦可能に</li>
-              </ul>
-              <MediaRow
-                items={[
-                  { src: "/ver_event/New_Event_6_9.mp4", alt: "ソロ挑戦" },
+                  { src: "/ver_event/New_Event_6_10.PNG", alt: "ケイロン" },
                 ]}
               />
             </div>

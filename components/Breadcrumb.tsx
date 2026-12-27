@@ -160,6 +160,7 @@ const weaponNameMap: Record<string, string> = {
   "Rosebud":"ジェンマローザ",
   "Skybreaker":"フェイズピアサー",
   "ImperialStaff":"オラクルセプター",
+  "ThornedCanopy":"荊棘の天蓋",
   //仮でボリションと特性はパンくずだけ変える
   "m_1": "エコー",
   "t_1": "エコー",
@@ -307,6 +308,8 @@ const weaponNameMap: Record<string, string> = {
   "t_72":"レイナ",
   "m_73":"ヘイリー・ペインター",
   "t_73":"ヘイリー・ペインター",
+  "m_74":"ネメシス・ルミナスシャドウ",
+  "t_74":"ネメシス・ルミナスシャドウ",
   "r_1": "フロスト砲",
   "r_2": "ジェットパック",
   "r_3": "溶岩爆弾",
