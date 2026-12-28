@@ -1,15 +1,38 @@
 import { ReactElement } from "react";
+import type { GetServerSideProps } from "next";
 import SidebarLayout from "@/components/layout/SidebarLayout";
 import Link from "next/link";
 import Head from "next/head";
 import Image from "next/image";
-import { raidCards } from "../../data/raidCards";
+import {
+  getRaidCardsForDate,
+  type RaidCard,
+} from "../../data/raidCards";
 
-export default function RaidIndexPage() {
-  // raidCardsから区分ごとに1つずつ取得
-  const weeklyRaid = raidCards.find(r => r.category === "週討伐");
-  const limitedRaid = raidCards.find(r => r.category === "限定討伐");
+type RaidIndexPageProps = {
+  weeklyRaid: RaidCard | null;
+  limitedRaid: RaidCard | null;
+};
 
+export const getServerSideProps: GetServerSideProps<
+  RaidIndexPageProps
+> = async () => {
+  const cards = getRaidCardsForDate(new Date());
+
+  return {
+    props: {
+      weeklyRaid:
+        cards.find((raid) => raid.category === "週討伐") ?? null,
+      limitedRaid:
+        cards.find((raid) => raid.category === "限定討伐") ?? null,
+    },
+  };
+};
+
+export default function RaidIndexPage({
+  weeklyRaid,
+  limitedRaid,
+}: RaidIndexPageProps) {
   const archiveRaids = [
     { key: "BlackJadeWarrior", title: "玄玉凶兵", href: "/raid/BlackJadeWarrior", img: "/raid/BlackJadeWarrior.PNG" },
     { key: "GluttonousFeast", title: "暴食の饗宴", href: "/raid/GluttonousFeast", img: "/raid/GluttonousFeast.PNG" },
@@ -35,7 +58,6 @@ export default function RaidIndexPage() {
       <Head>
         <title>討伐作戦ポータル | 幻塔攻略データベース</title>
       </Head>
-      {/* ▼ヒーローヘッダー */}
       <div className="relative w-full h-48 sm:h-64 overflow-hidden rounded-lg shadow mb-6 flex items-center justify-center bg-gradient-to-r from-emerald-500 to-blue-400">
         <Image
           src="/raid/portal_main.PNG"
@@ -53,32 +75,54 @@ export default function RaidIndexPage() {
       </div>
 
       <div className="mx-auto max-w-2xl px-4 py-6">
-        {/* ▼ナビゲーションカード */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-          {/* 週討伐 */}
-          <Link
-            key={weeklyRaid?.key}
-            href={weeklyRaid?.href ?? "/raid/TrafficControl"}
-            className="group bg-surface text-content rounded-lg shadow-lg p-4 hover:-translate-y-1 hover:shadow-2xl transition flex flex-col items-center border-2 border-emerald-400"
-          >
-            <Image src={weeklyRaid?.img ?? "/raid/TrafficControl.PNG"} alt={weeklyRaid?.title ?? "交通管制"} width={200} height={112} className="rounded mb-2" />
-            <span className="text-lg font-bold text-emerald-800 dark:text-emerald-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-200">
-              {weeklyRaid?.title ?? "交通管制"}
-            </span>
-            <span className="text-xs text-emerald-700 dark:text-emerald-200 mt-2 bg-emerald-100 dark:bg-emerald-900 rounded px-2 py-1">{weeklyRaid?.status ?? "未開催"}</span>
-          </Link>
-          {/* 限定討伐 */}
+          {weeklyRaid ? (
+            <Link
+              key={weeklyRaid.key}
+              href={weeklyRaid.href}
+              className="group bg-surface text-content rounded-lg shadow-lg p-4 hover:-translate-y-1 hover:shadow-2xl transition flex flex-col items-center border-2 border-emerald-400"
+            >
+              <Image
+                src={weeklyRaid.img}
+                alt={weeklyRaid.title}
+                width={200}
+                height={112}
+                className="rounded mb-2"
+              />
+              <span className="text-lg font-bold text-emerald-800 dark:text-emerald-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-200">
+                {weeklyRaid.title}
+              </span>
+              <span className="text-xs text-emerald-700 dark:text-emerald-200 mt-2 bg-emerald-100 dark:bg-emerald-900 rounded px-2 py-1">
+                {weeklyRaid.status}
+              </span>
+            </Link>
+          ) : (
+            <div className="flex flex-col items-center justify-center bg-surface-muted text-content border-2 border-emerald-400 rounded-lg shadow-lg h-[184px]">
+              <span className="text-sm font-bold text-emerald-900 dark:text-emerald-300 mb-2">
+                週討伐は未設定です
+              </span>
+            </div>
+          )}
+
           {limitedRaid?.status === "開催中" ? (
             <Link
               key={limitedRaid.key}
               href={limitedRaid.href}
               className="group bg-surface text-content rounded-lg shadow-lg p-4 hover:-translate-y-1 hover:shadow-2xl transition flex flex-col items-center border-2 border-yellow-400"
             >
-              <Image src={limitedRaid.img} alt={limitedRaid.title} width={200} height={112} className="rounded mb-2" />
+              <Image
+                src={limitedRaid.img}
+                alt={limitedRaid.title}
+                width={200}
+                height={112}
+                className="rounded mb-2"
+              />
               <span className="text-lg font-bold text-yellow-900 dark:text-yellow-300 group-hover:text-yellow-700 dark:group-hover:text-yellow-200">
                 {limitedRaid.title}
               </span>
-              <span className="text-xs text-yellow-900 dark:text-yellow-200 mt-2 bg-yellow-200 dark:bg-yellow-900 rounded px-2 py-1">{limitedRaid.status}</span>
+              <span className="text-xs text-yellow-900 dark:text-yellow-200 mt-2 bg-yellow-200 dark:bg-yellow-900 rounded px-2 py-1">
+                {limitedRaid.status}
+              </span>
             </Link>
           ) : (
             <div className="flex flex-col items-center justify-center bg-surface-muted text-content border-2 border-yellow-400 rounded-lg shadow-lg h-[184px]">
@@ -92,9 +136,10 @@ export default function RaidIndexPage() {
           )}
         </div>
 
-        {/* ▼アーカイブ/過去の討伐作戦 */}
         <section>
-          <h2 className="text-lg font-semibold text-emerald-700 dark:text-emerald-300 mb-2">過去の討伐作戦アーカイブ</h2>
+          <h2 className="text-lg font-semibold text-emerald-700 dark:text-emerald-300 mb-2">
+            過去の討伐作戦アーカイブ
+          </h2>
           <div className="grid grid-cols-2 gap-4">
             {archiveRaids.map((raid) => (
               <Link
@@ -111,7 +156,11 @@ export default function RaidIndexPage() {
                   style={{ objectFit: "contain", maxHeight: "60px" }}
                 />
                 <span className="text-sm font-bold text-emerald-800 dark:text-emerald-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-200">
-                  {raid.title}<br /><span className="text-xs text-emerald-500 dark:text-emerald-400">(詳細ページへ)</span>
+                  {raid.title}
+                  <br />
+                  <span className="text-xs text-emerald-500 dark:text-emerald-400">
+                    (詳細ページへ)
+                  </span>
                 </span>
               </Link>
             ))}
