@@ -13,18 +13,18 @@ const sidebarNewsItems = [
   {
     text: [
       "「",
-      { label: "Ver6.6テストサーバー", href: "/event/ver6-5/ver6-6_testserver" },
-      "」のページを更新。",
+      { label: "終焉試練", href: "/finaltrial" },
+      "」のページを作成。",
     ],
-    date: "2026/12/27",
+    date: "2026/12/28",
   },
   {
     text: [
       "「",
       { label: "Ver6.6テストサーバー", href: "/event/ver6-5/ver6-6_testserver" },
-      "」のページを作成。\nテスト募集の締め切りは21日(月)までとなっています。",
+      "」のページを更新。",
     ],
-    date: "2026/12/16",
+    date: "2026/12/27",
   },
   {
     text: [
@@ -49,7 +49,8 @@ const soloMultiPveLinks = [
   { href: "/jointoperation", label: "連合作戦" },
   { href: "/fce", label: "進化辺境" },
   { href: "/voidabyss", label: "虚空のアビス" },
-  { href: "/raid", label: "討伐作戦" }
+  { href: "/raid", label: "討伐作戦" },
+  { href: "/finaltrial", label: "終焉試練" }
 ];
 
 const latestContentsLinks = [
